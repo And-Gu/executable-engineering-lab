@@ -9,7 +9,7 @@
       },
       {
         "text": "Check one slot together against the recorded rule, then rerun both existing patterns.",
-        "feedback": "This revises the next increment and its backlog. Once both groups add arrivals before service and reproduce the same traces, they can return to deciding which arrival data to request.",
+        "feedback": "This revises the next investigation. Once both groups add arrivals before service and reproduce the same traces, they can return to deciding which arrival data to request.",
         "correct": true
       },
       {
@@ -23,7 +23,7 @@
     "prompt": "The city now wants the next concept review to address pedestrian crossing opportunities. Which change best fits that priority?",
     "options": [
       {
-        "text": "Add more vehicle arrival patterns to the current backlog.",
+        "text": "Compare more vehicle arrival patterns under the queue initiative.",
         "feedback": "Additional vehicle patterns could help with the queue question. To study crossings, the team needs to identify pedestrian movements and the vehicle movements they could conflict with."
       },
       {
@@ -32,22 +32,22 @@
       },
       {
         "text": "Revisit the vehicle-queue initiative and bring the movement-conflict study forward.",
-        "feedback": "The decision now calls for different evidence. Reviewing crossing movements with road users and operators serves the same long-term intent and gives the team a new first increment.",
+        "feedback": "The new priority calls for different evidence. Reviewing crossing movements with road users and operators serves the same long-term vision.",
         "correct": true
       }
     ]
   },
   {
     "id": "intent-as-agent-context",
-    "prompt": "Why give an AI agent the relevant initiative as well as the requirement for a proposed change?",
+    "prompt": "Why give an AI agent the relevant initiative and its link to the vision when asking it to work on a proposed requirement?",
     "options": [
       {
         "text": "The initiative replaces the requirement and lets the agent approve its own change.",
-        "feedback": "Intent explains purpose and priorities; it does not replace an agreed requirement or transfer the decision to the agent."
+        "feedback": "The requirement states the condition to meet. Engineers use the initiative to understand its purpose and still own the decision."
       },
       {
-        "text": "The initiative provides purpose and context for interpreting the task; engineers still review the proposal.",
-        "feedback": "Connecting the requirement to the initiative can help an agent interpret why the work matters and what to investigate. The team still checks its interpretation and decides what to do.",
+        "text": "The initiative explains why the requirement matters, and the vision shows the broader outcome the proposal should serve.",
+        "feedback": "The same links help the engineer and the agent see why a burst matters and why safe crossings are still a concern. The engineer reviews the proposal against those sources.",
         "correct": true
       },
       {

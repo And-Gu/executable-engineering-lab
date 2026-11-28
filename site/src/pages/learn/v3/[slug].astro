@@ -47,7 +47,7 @@ const headings: Heading[] = getHeadings().filter((h: Heading) => h.depth === 2);
 const questions = chapterQuizzes.get(frontmatter.id);
 const activities = ['chapter-quiz'];
 if (frontmatter.id === 'eel-v3-ch01-new-paradigm') activities.push('investment-feedback');
-if (frontmatter.id === 'eel-v3-ch02-intersection-challenge') activities.push('arrival-patterns');
+if (frontmatter.id === 'eel-v3-ch02-intersection-challenge') activities.push('intersection-structure', 'arrival-patterns');
 if (frontmatter.id === 'eel-v3-ch04-engineering-knowledge') activities.push('intersection-structure', 'change-impact-figure');
 if (frontmatter.id === 'eel-v3-ch05-models-prototypes') activities.push('engineering-loop', 'initiative-before', 'intersection-model', 'initiative-after');
 if (frontmatter.id === 'eel-v3-ch06-engineering-data') activities.push('two-cycle-experiment');

@@ -7,7 +7,7 @@ The four-part course follows the intersection team from an engineering question 
 |---|---:|---|---|---|
 | I — Frame the Work | 01 | The New Engineering Paradigm | Decide where earlier feedback could save engineering time and reduce rework | Compare a product change with the repeatable check that helps teams integrate it |
 | I | 02 | Setting Up the Intersection Workshop | Turn a road user's concern into a question a first prototype can investigate | Explore the four-way intersection, who uses it and what a vehicle-queue model can represent |
-| I | 03 | Planning Under Uncertainty | Revise the next increment when a prototype changes what the team knows | Reconcile two readings of the same queue before requesting arrival data |
+| I | 03 | Planning Under Uncertainty | Revise the next investigation while keeping its purpose in view | Reconcile two readings of the same queue before requesting arrival data |
 | II — Build and Test Knowledge | 04 | Engineering Knowledge as Code | Use typed relationships to check a proposed change against engineering sources | Trace a phase-selection change to the queue model that represents the function |
 | II | 05 | Learning Through Models and Prototypes | Run an experiment and save what it taught the team about the model | Move one arrival, compare the queue traces and record the result against the model revision |
 | II | 06 | Engineering Data: From Measurements to Decisions | Decide what the next measurement can settle and keep the model runnable | Follow both queues across a cycle boundary and qualify the result |
