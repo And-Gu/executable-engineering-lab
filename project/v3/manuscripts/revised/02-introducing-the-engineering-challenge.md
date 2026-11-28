@@ -120,16 +120,20 @@ The team can review each Mermaid definition alongside its rendered diagram. When
 
 ## Keep the sources connected
 
+System design reviews have long given engineering teams a way to agree on a system-wide **baseline**, an approved set of definitions for a particular stage. In a milestone-based workflow, the systems team might maintain a SysML model of the whole intersection in a dedicated modeling tool. Flowcharts and sequence diagrams might be kept in separate drawing files or shared as exports. The team brings these descriptions together for the review. [NASA’s guidance on configuration baselines](https://www.nasa.gov/reference/6-5-configuration-management/).
+
+Suppose the systems team circulates these views at a monthly design review. The controls team reviews a software increment each sprint. A developer may have the current arrival counts and code for a revised queue rule. The exported flowchart from the last review may still show the earlier rule. A separately shared sequence diagram may omit its source model revision. An engineer or AI agent has to find the applicable sources and match their versions before assessing what the code change affects.
+
 SysML gives teams a shared language for describing a system. Tools and team workflows determine where the model lives, who can read it, and how its revisions reach other teams.
 
 - **Cameo Systems Modeler** can work with server projects in **Teamwork Cloud**, which has project permissions, version numbers, and status tags. The SysML v2 plugin can export a local project and its dependencies as an `.mdszip` archive. [Teamwork Cloud collaboration](https://docs.nomagic.com/CM/2026x/client-side-collaborative-modeling-documentation-256442384.html) · [SysML v2 project storage](https://docs.nomagic.com/SYSML2P/2026x/managing-local-projects-278724936.html).
 - **Syside Editor** supports editing textual `.sysml` files in Visual Studio Code. A team can keep those files in Git and review changes alongside related code and data. [Sensmetry editor documentation](https://docs.sensmetry.com/0.10.3/editor/essentials/).
 
-Suppose the modeling team approves a version at a monthly design review and software changes go through Git review throughout the week. A developer's workspace may contain current code, a file of arrival counts, and a diagram exported at the last review. An AI agent with access to the same workspace faces the same gap. Both need the applicable model revision in a form they can read and a way to match the approaches named in the model to the traffic records.
-
 **Document as Code** can link the city's intent, system definitions, traffic data, and assumptions through readable text, shared terms, and identifiable versions. The team's queue question can point to the T1 inputs, which record the invented arrivals and the fixed phase sequence together. If the team adds approach-level counts, it can record which road arms in the traffic records belong to each model group.
 
-A developer or AI agent could follow those links, compare revisions, and cite the files and Git commit used in a proposed comparison. The team could then check the proposal against the same records and see which assumptions it carries forward. [Chapter 4 on engineering relationships](04-engineering-knowledge-as-code.md#relationships-need-types-direction-and-a-source) · [Document-as-Code Lab on structured information](https://and-gu.github.io/document-as-code-lab/chapters/05-structured-content/#from-fields-to-useful-views).
+If a sprint changes the queue rule, its review can include the revised assumption, the text behind the flowchart, and the model code and check. If an increment changes a signal interface, reviewers can inspect edits to the relevant SysML definition and sequence diagram alongside the controller code. The systems team can use an agreed set of source revisions to review how these changes fit across the whole intersection.
+
+A developer or AI agent preparing a comparison can cite the files and Git commit so reviewers can trace its assumptions to the versions the comparison used. [Chapter 4 on engineering relationships](04-engineering-knowledge-as-code.md#relationships-need-types-direction-and-a-source) · [Document-as-Code Lab on structured information](https://and-gu.github.io/document-as-code-lab/chapters/05-structured-content/#from-fields-to-useful-views).
 
 ## A prototype for the first question
 

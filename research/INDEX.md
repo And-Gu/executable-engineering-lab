@@ -21,7 +21,7 @@
 | EEL-R-Q86-08 | [Release readiness and delivery metrics](v3/2026-11-23-course-quality/theme-08.md) | 13, 14 · Eligible requests, elapsed time, parallel waits and upkeep | November 23, 2026. Primary-source review with limits and placement. |
 | EEL-R-Q86-09 | [Verification, validation and authority](v3/2026-11-23-course-quality/theme-09.md) | 10, 11, 12, 14 · Configuration, intended use and accountable judgment | November 23, 2026. Primary-source review with limits and placement. |
 | EEL-R-Q86-10 | [Adoption, costs and expectations](v3/2026-11-23-course-quality/theme-10.md) | 1, 13, companion · Activity, releases, use and procurement | November 23, 2026. Primary-source review with limits and placement. |
-| EEL-R-2026-11-28-117 | [System modeling tools and source access](v3/2026-11-28-intersection-modeling-tools.md) | 2 · SysML v2, Cameo Systems Modeler, Teamwork Cloud, Syside Editor, Document as Code | Primary documentation checked November 28, 2026. |
+| EEL-R-2026-11-28-117 | [System modeling tools and source access](v3/2026-11-28-intersection-modeling-tools.md) | 2 · Technical baselines, SysML v2, Cameo Systems Modeler, Teamwork Cloud, Syside Editor, Document as Code | Primary documentation checked November 28, 2026. |
 
 **Reference decision (2026-11-15):** The owner selected the fictional **four-way traffic intersection** as the sole recurring V3 system case; see [reference contract](../project/v3/REFERENCE-INTERSECTION.md). The already published condition-monitoring Chapter 01 preview and legacy DMS V0 lab remain unchanged; do not make them a second V3 case. Research references should support the **engineering claims**, not supply unverified intersection measurements or generic quotation decoration.
 
