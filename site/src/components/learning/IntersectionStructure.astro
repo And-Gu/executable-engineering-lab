@@ -12,12 +12,12 @@ if (!parts.length || remainder) throw new Error('Chapter 2 structure view needs 
 const base = import.meta.env.BASE_URL;
 ---
 <figure class="structure-view" aria-labelledby="structure-title">
-  <figcaption id="structure-title">SysML structural view of the Chapter 2 definition</figcaption>
+  <figcaption id="structure-title">Intersection structure generated from the SysML definition</figcaption>
   <div class="structure-box">
     <div class="structure-name"><small>«part def»</small><strong>{definition[1]}</strong></div>
     <div class="structure-parts"><span>parts</span><ul>{parts.map(part => <li><code>{part[1]} : {part[2]}</code></li>)}</ul></div>
   </div>
-  <p><a href={`${base}learn/v3/02-introducing-the-engineering-challenge/#a-system-view-in-sysml`}>Read the source definition in this course build</a></p>
+  <p><a href={`${base}learn/v3/02-introducing-the-engineering-challenge/#intersection-sysml-definition`}>Read the source definition in this course build</a></p>
 </figure>
 <style>
   .structure-view{margin:1.5rem 0;padding:1rem;border-block:1px solid var(--rule)}

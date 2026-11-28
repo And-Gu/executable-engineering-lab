@@ -28,9 +28,17 @@ Imagine joining a city workshop about a busy four-way intersection. Drivers desc
 >
 > The [intersection scope](../../REFERENCE-INTERSECTION.md#the-shared-engineering-question) sets out the city's question and the people, movements and equipment it concerns. The [teaching sources](../../case-study/README.md) let you inspect the invented arrival patterns and follow the vehicle counts recorded at each model step.
 
+## Capture the engineering information
+
+The team can describe the intersection in prose, draft a requirement for crossing time, and use a drawing to discuss what a driver sees. A sequence diagram can show when a command or indication occurs. A system model identifies parts such as the controller, signals, and crossings and describes how they fit together.
+
+The opening picture gives the workshop a common scene. To assess a change, an engineer also needs the information behind the view, such as which movements share a path and which parts a drawing represents. The team can maintain its descriptions and model definitions as text with a revision history. Diagrams can then present selected details from those sources, while readers can search, compare, and process the underlying definitions. [Chapter 4 on how one source supports several views](04-engineering-knowledge-as-code.md#one-source-several-useful-perspectives).
+
 ## Start with engineering intent
 
-<span id="start-with-outcomes-not-a-favored-solution"></span>The city's **engineering intent** is to improve traffic flow while protecting people crossing the road. A different signal sequence, new detectors and adaptive control are all possible ways to pursue that intent. To understand what a change would have to achieve, listen to the questions around the table.
+<span id="start-with-outcomes-not-a-favored-solution"></span>The city's **engineering intent** is to improve traffic flow while keeping crossings safe and usable. Cars can still be waiting when their green ends after a burst of arrivals. Giving one approach more green could lengthen waits elsewhere or change when turning vehicles and pedestrians use the same path. The city needs signals people can understand, an intersection operators can keep usable during changes, and faults that maintainers can diagnose.
+
+A different signal sequence, new detectors, and adaptive control are all possible ways to pursue that intent. The questions around the table show what each option would have to account for.
 
 | Who is at the workshop? | What do they need to know? |
 | --- | --- |
@@ -42,13 +50,15 @@ Imagine joining a city workshop about a busy four-way intersection. Drivers desc
 
 > **Concept**
 >
-> For drivers, reducing queues is the **intent**. Their **question** is how many cars are still waiting after a burst has had a chance to clear. A future **requirement** could call for fewer vehicles left waiting than under an agreed reference sequence, given the same arrivals and counting period. The city would need to agree on representative conditions and a separate criterion for people crossing.
+> For drivers, one intended outcome is shorter queues. Their **question** is how many cars are still waiting after a burst has had a chance to clear. A future **requirement** could call for fewer vehicles left waiting than under an agreed reference sequence, given the same arrivals and counting period.
 
-The city's purpose is broad because the team has not yet agreed on all the conditions or trade-offs. In an agile approach, engineers work with the people affected while investigations and design choices reveal what a useful requirement needs to say. A queue requirement, for example, needs an identified approach, a counting period, reference conditions and a criterion for comparison. These are proposed details to agree with the city, not measurements already obtained.
+The workshop gives the team a shared starting point. Which queues persist, what do people encounter while crossing, and what can operators manage during a change? Engineers can observe when traffic arrives and explore candidate signal sequences with the people affected. That work helps the team and the city agree on the approach, counting period, and reference conditions for a queue requirement. Observing crossing movements and asking what time and access people need can help the team specify a separate crossing requirement.
 
 ## A system view in SysML
 
-A traditional Systems Modeling Language (SysML) description can locate the parts before the team simulates behavior. This illustrative structural definition says that an intersection contains a controller, vehicle signals and crossings. The controller sends commands to the signals; drivers and people crossing respond to indications. The definition is a starting point for discussion, not evidence that equipment is installed or safe.
+Systems engineers use the **Systems Modeling Language (SysML)** to describe parts of a system and how they relate. This SysML v2 example defines an `Intersection` with three parts. Each declaration names a part and its type, as in `controller : Controller`. [OMG SysML v2 specification](https://www.omg.org/spec/SysML/2.0).
+
+<span id="intersection-sysml-definition"></span>
 
 ```sysml
 part def Intersection {
@@ -61,7 +71,9 @@ part def VehicleSignals;
 part def Crossings;
 ```
 
-The text names the `controller` part and its type. A [structural view in Chapter 4](04-engineering-knowledge-as-code.md#one-source-several-useful-perspectives) uses the same definition. It does not yet specify crossing indications, turning priority or the physical connections.
+<!-- interactive: intersection-structure -->
+
+The team can use the structure to discuss where the controller sends commands and what indications people see. Crossing indications, turning priority, and physical connections still need definition.
 
 ## Describe traffic flow
 
@@ -104,7 +116,20 @@ flowchart TD
     E --> F[Continue to next slot]
 ```
 
-A conventional image handoff can make the picture easy to read, but someone must also find the definition and check its revision before changing it. These Mermaid definitions are readable, versioned text rendered as diagrams. An AI agent could read them with the other shared information and propose, for example, a note identifying a newly specified crossing indication. An engineer would compare the proposed text and rendered view with the agreed system description before accepting it. [Chapter 4](04-engineering-knowledge-as-code.md) develops that shared-information practice.
+The team can review each Mermaid definition alongside its rendered diagram. When the team specifies a crossing indication, an AI agent could draft a note showing it in the sequence. An engineer would check the proposed text and resulting diagram against the agreed system description.
+
+## Keep the sources connected
+
+SysML gives teams a shared language for describing a system. Tools and team workflows determine where the model lives, who can read it, and how its revisions reach other teams.
+
+- **Cameo Systems Modeler** can work with server projects in **Teamwork Cloud**, which has project permissions, version numbers, and status tags. The SysML v2 plugin can export a local project and its dependencies as an `.mdszip` archive. [Teamwork Cloud collaboration](https://docs.nomagic.com/CM/2026x/client-side-collaborative-modeling-documentation-256442384.html) · [SysML v2 project storage](https://docs.nomagic.com/SYSML2P/2026x/managing-local-projects-278724936.html).
+- **Syside Editor** supports editing textual `.sysml` files in Visual Studio Code. A team can keep those files in Git and review changes alongside related code and data. [Sensmetry editor documentation](https://docs.sensmetry.com/0.10.3/editor/essentials/).
+
+Suppose the modeling team approves a version at a monthly design review and software changes go through Git review throughout the week. A developer's workspace may contain current code, a file of arrival counts, and a diagram exported at the last review. An AI agent with access to the same workspace faces the same gap. Both need the applicable model revision in a form they can read and a way to match the approaches named in the model to the traffic records.
+
+**Document as Code** can link the city's intent, system definitions, traffic data, and assumptions through readable text, shared terms, and identifiable versions. The team's queue question can point to the T1 inputs, which record the invented arrivals and the fixed phase sequence together. If the team adds approach-level counts, it can record which road arms in the traffic records belong to each model group.
+
+A developer or AI agent could follow those links, compare revisions, and cite the files and Git commit used in a proposed comparison. The team could then check the proposal against the same records and see which assumptions it carries forward. [Chapter 4 on engineering relationships](04-engineering-knowledge-as-code.md#relationships-need-types-direction-and-a-source) · [Document-as-Code Lab on structured information](https://and-gu.github.io/document-as-code-lab/chapters/05-structured-content/#from-fields-to-useful-views).
 
 ## A prototype for the first question
 

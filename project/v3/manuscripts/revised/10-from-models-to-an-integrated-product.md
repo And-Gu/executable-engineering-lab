@@ -43,7 +43,13 @@ The maintainer supplies the need, T1 supplies an amber step, and the contracts e
 
 **An agile increment** could start with this intent. Give the maintainer a way to distinguish receipt from a confirmed indication while using the receipt-only adapter. At review, give them two acknowledged requests, one with independent confirmation and one without. They should be able to identify the confirmed indication and say when the state is unknown. The team chooses how to obtain and present feedback in service. The illustrated camera is independent test equipment.
 
-In Chapter 3, the team chose to follow one arrival to resolve an event-order disagreement. Here, holding the receipt constant and varying the feedback lets the team test whether the maintainer can recognize an unknown indication. [Choosing an investigation in Chapter 3](03-planning-under-uncertainty.md#choose-the-next-investigation).
+In Chapter 3, the team chose to follow one arrival to resolve an event-order disagreement. Here, holding the receipt constant and varying the feedback lets the team test whether the maintainer can recognize an unknown indication. [Revising the investigation in Chapter 3](03-planning-under-uncertainty.md#keep-a-small-decision-record).
+
+### Plan the work and its dependencies
+
+The **increment** is the bounded result the maintainer can review. The **backlog** orders the work needed to produce it. Start by getting the receipt-only case to show “received, indication unknown” with an emulator. Then supply simulated feedback so the maintainer can compare both states. The team can review the display while electronics prepares the adapter and signal head.
+
+Reserve a bench window for when the agreed adapter revision, signal head, and independent observation equipment will be available. Record those dependencies on the roadmap and book time with the maintainer to review the result. If the adapter arrives late, keep the emulator review and move the bench check to the next window when the equipment and people are available.
 
 ## Keep the model as a test reference
 
