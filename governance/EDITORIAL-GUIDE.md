@@ -28,7 +28,7 @@ Use *Document as Code* as a reference for pacing and continuity. In [From a docu
 
 Write with the warmth and precision of an experienced colleague. Take seriously the reasons people work as they do. Teams ask for complete specifications because rework can be costly. A reader who shares that concern has a reason to consider which requirements can be settled early and which depend on what the teams discover together.
 
-State what you know about the work. A claim can be both direct and quite narrow. If two designs each need their own hardware for a first test, a budget for one prototype forces the team to choose before it can compare test results. From there, explain what a model would have to capture for engineers to make that comparison earlier. Put uncertainty where it belongs, such as how well the model represents a particular load. Openings like “you may have wondered” spend the reader’s attention guessing how they feel when you already have an engineering decision worth discussing.
+State what you know about the work. Be direct about what an engineering decision changes and precise about any assumptions your claim depends on.
 
 When a sentence sounds strained, try saying what you mean to a colleague. If one team revised a requirement and another is still using the earlier version, say so. Readers can then follow the implications for the whole development effort. A striking description that they have to translate back into ordinary English makes that harder.
 
@@ -55,6 +55,22 @@ Choose a supporting element when you know what the reader can do with it. The ma
 - **A link ahead** makes a promise specific enough to remember. Once readers have seen a model produce a surprising result, they may want to know how to trace it back to the decision that shaped it. [The digital thread in Chapter 9](../content/chapters/09-engineering-in-small-reviewable-increments.md#the-digital-thread) takes up that question. Give readers what they need to follow the present paragraph before inviting them onward.
 
 Use [reading design](READING-DESIGN.md) when deciding how a card, link, or interaction should appear and work on the page.
+
+## Writing samples for future chapters
+
+Read each passage in full to get a feel for the voice and how the writer carries an idea from one paragraph into the next. When reviewing a draft on a different subject, read it alongside either passage. Pay attention to how easily you can follow the reasoning, and let the subject of the chapter guide its opening and structure.
+
+### Starting work while the requirements are still taking shape
+
+> Teams can start work on a new product while some of its requirements are still taking shape. Some requirements may already be firm enough for several disciplines to use. Others depend on choices those same disciplines need to explore together. It helps everyone to know which is which before they commit to a design.
+>
+> That distinction belongs in the plan. When the engineers agree on which requirements they can already use, they can also decide who will investigate the open assumptions and which decisions should wait for the results. That gives people doing work elsewhere in the program a chance to make progress with a clear understanding of what may still change.
+
+### The work behind the specification
+
+> When a team copies a requirement from the last product, a decision made for that product can become a constraint on the next one. A limit that looks like a customer demand on the page might have been the best the engineers could achieve with the components available at the time.
+>
+> Keeping the comparison that led to that limit changes what the next team can do. If the model still represents the behavior they care about, the engineers can run it with the components available today and see whether the old limit still makes sense. That gives them grounds to reopen a design choice while they are still deciding what to offer the customer.
 
 ## Read the passage back
 
