@@ -2,7 +2,7 @@
 
 ## Current V3 editorial state — read first
 
-The public V3 course contains fourteen numbered chapters and ends with **From Engineering Question to Useful Release**. For current V3 chapter numbers, titles, status and editorial direction, use these sources in order:
+The public V3 course contains fourteen numbered chapters and ends with **From Engineering Question to Useful Release**. For the published V3 sequence, manuscript sources, and editorial direction, use these sources in order:
 
 1. [Current curriculum map](project/CURRICULUM-MAP.md) — course sequence, distinct learning gains, dependencies and recurring through-lines.
 2. [Active revised-manuscript index](project/v3/manuscripts/revised/INDEX.md) — maintained manuscript paths and publication status.
@@ -93,9 +93,9 @@ Before citing an archived claim or chapter quote in published prose, open the au
 
 The independent review of the **original thirteen manuscripts** was completed and merged in [PR #42](https://github.com/And-Gu/executable-engineering-lab/pull/42); [issue #40](https://github.com/And-Gu/executable-engineering-lab/issues/40) is closed. The owner subsequently accepted the fourteen-chapter sequence, **but the review's other improvements remained proposals at that time**. The former case issue [#45](https://github.com/And-Gu/executable-engineering-lab/issues/45) is closed; remaining case decisions are in [#106](https://github.com/And-Gu/executable-engineering-lab/issues/106). The [v3-curriculum-reviewer](.github/agents/v3-curriculum-reviewer.agent.md) profile follows the current course map and revised index; the profile itself does not constitute a review. Review and publication are separate approval gates.
 
-## V3 revised full manuscripts and T1 source — pending independent re-review
+## V3 published manuscripts and T1 sources
 
-Read the [complete fourteen-chapter revised draft index](project/v3/manuscripts/revised/INDEX.md), [T1 source graph/data and decisions](project/v3/case-study/README.md) and [model-check note](project/v3/case-study/MODEL-CHECK.md). This collection is **14/14 draft-complete**, not independently re-reviewed or owner-approved. Use revised chapters as the **current editorial draft**, while the thirteen historical draft files remain unchanged sources. The T1 model is a synthetic toy calculation; it is not a real intersection or a qualified simulation. The editorial fixture's Node checker can be run separately, but it is not yet part of GitHub Actions. Do not publish Astro content without explicit approval.
+The [active manuscript index](project/v3/manuscripts/revised/INDEX.md) lists the published course sources. The [site direction](project/SITE-DIRECTION.md#published-editions-and-editorial-baseline) defines the editorial baseline. For the fictional intersection, consult the [T1 sources and decisions](project/v3/case-study/README.md), the [model-check note](project/v3/case-study/MODEL-CHECK.md), and the [standalone fixture checker](project/v3/case-study/verify-fixture.mjs).
 
 ## Home/Learn publication — 16 November 2026
 The owner confirms initial review of the revised manuscripts and authorizes Home/Learn alignment, push and publication. Both surfaces use CourseOverview.astro, derived from project/CURRICULUM-MAP.md, with explicit GitHub manuscript links. This publishes course navigation, not V3 interactive chapter pages. Preserve existing lessons and distinguish initial owner review from independent re-review.

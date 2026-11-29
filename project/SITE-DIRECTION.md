@@ -1,114 +1,58 @@
 # Site direction — Executable Engineering Lab
 
-Updated 15 November 2026 from the owner's front-page reviews and approved revised brief. This is the editorial direction for the reviewed front page and v2 reader pilot. The separate [v3 manuscript index](v3/manuscripts/INDEX.md) governs approved v3 prose. Historical release specifications and the implemented V0 model retain their technical history and contracts.
-
-The [original site-direction document](https://chatgpt.com/space/page_52692f0497f48191bc7e6b4a254696a0) is the owner-facing brief. The [revised brief and review rationale](https://chatgpt.com/space/page_ddc0b4dd8ea88191afe241eed2019b95) records how the direction developed.
+Executable Engineering Lab helps technical leaders, managers, and senior engineers understand how executable models, software-driven workflows, and AI agents change multidisciplinary product development. Executives should be able to see the implications for engineering capability and investment. Engineers should find mechanisms, assumptions, and examples they can inspect.
 
 ## Purpose, vision and mission
 
-Help senior engineers, technical leaders and executives understand and evaluate how systems engineering changes through executable models, software-driven workflows and AI agents. Build informed support within the company through useful explanations and inspectable examples.
-
-**Vision:** R&D teams investigate more possibilities, test ideas earlier and evolve useful systems through shorter feedback cycles, while developing the engineering environment that supports the work.
-
-**Mission:** Explain and demonstrate how models, software-driven workflows and AI agents support that change across software, electronics, physical design and operation. Help readers understand mechanisms, evaluate results and identify a useful next experiment.
-
-Credibility follows from substance and judgment. The site is an engineering publication and learning environment, not a service offer, hiring funnel, platform advertisement or demonstration of web-design skill.
-
-## The engineering argument
-
-Greenfield products and applications are the main setting. Use cases, requirements and architecture can be unclear; the team learns while making progress. Carry that story through implementation, integration, testing, validation, delivery and evolution.
+The purpose is to support informed adoption in R&D. Teams should be able to explore more alternatives, test ideas earlier, and carry what they learn into useful changes. The site explains how to do that across software, electronics, physical design, and operation.
 
 > We develop, operate and improve the engineering environment alongside the product.
 
-“We build the machine that builds the machine” makes this relationship memorable. The second machine includes people, methods, models, tools and workflows. Improve it through concrete product questions; reuse existing capability and add what the next investigation requires.
+“We build the machine that builds the machine” describes this practical investment. The product includes its behavior, interfaces, and use. The engineering environment includes the people, methods, models, data, tools, and feedback that help teams develop it. Product questions reveal where a capability is needed. Teams can then reuse a model or method, connect existing tools, or build the smallest new capability that helps answer the question.
 
-Show what teams can model, investigate, delegate, evaluate and deliver differently. Speed means shorter learning loops and more frequent useful improvements. Software releases, model revisions and physical prototypes have different cadences. Testing and quality are part of this work.
+## The engineering argument
 
-AI used during engineering and AI in products are distinct subjects. Digital threads and integration support the work; connected information alone is not the principal benefit. Product maturity and planning should reflect findings, uncertainties and dependencies as well as completed activities. Governance and assurance remain in the curriculum, proportional to the work they qualify.
+Begin with an uncertain product opportunity. Intended use, requirements, and architecture become clearer through investigation. A finding can change the proposed design, the next experiment, the initiative, or the engineering environment itself. Carry this work through implementation, integration, validation, release, and learning in operation. Show progress through findings, open questions, and dependencies as well as completed work.
+
+Connected information helps people and agents follow the reasoning across files and disciplines. A model may use an assumption, a test may check an agreed behavior, and a result may apply to a particular configuration. Maintain the names, relationships, and versions that make these connections useful. Show where shorter feedback helps the team decide and where software, electronics, physical prototypes, and validation move at different rates.
+
+Two kinds of feedback work together.
+
+- **Executable feedback** makes it possible to propose a change, run a model or check, investigate what happened, and try again. Engineers define the task and its authority. Delegated work needs checks that cover accepted and rejected behavior and have enough independence from the proposed change to support review.
+- **Engineering validity** asks whether the result matters for the intended use. Review the model's assumptions and the product configuration and seek physical or operational evidence where the claim requires it. Engineering judgment, safety, security, and decision authority matter as the work develops.
+
+Explain repeatability where it matters to the work. Identify inputs, state, and execution conditions. Controlled seeds can support replay of stochastic work. To compare two experiments, check that their metrics, units, configurations, and conditions support the intended comparison. Use this context to show what the team can learn and decide.
 
 ## Vocabulary
 
-The [curriculum map](CURRICULUM-MAP.md#terminology-and-introduction-sequence) owns the detailed definitions and introduction sequence.
+**Systems engineering** defines the scope across disciplines, people, and operating conditions. **Executable engineering** describes the course's approach of running and evaluating models, analyses, tests, and parts of the workflow. **Software-driven workflows** bring these capabilities to the whole engineering effort, including physical work and release preparation.
 
-| Term | Editorial use |
-| --- | --- |
-| Systems engineering | The whole-system scope across disciplines, people and use. |
-| Executable engineering | The tutorial's working description: models, analyses, tests and parts of the workflow can be run, evaluated and improved. |
-| Software-driven workflows | Software supports engineering work across disciplines, not only software development. |
-| AI-assisted engineering | The broad category of AI used in engineering work, including interactive assistance and delegated tasks. |
-| AI agents / agentic engineering | Agents use tools, inspect results and adapt steps toward a defined task. Engineers direct and evaluate the work. Prefer “AI agents” in introductory prose. |
-| AI in products | AI contributes to product behavior. It need not be agentic or use an LLM. |
-| Large language model (LLM) | A model technology behind many assistants and agents, distinct from their tools and workflows. Expand the acronym at first use. |
+**AI-assisted engineering** includes interactive help and delegated work. An **AI agent** can pursue an objective, use tools, inspect feedback, and adapt its next steps within an agreed boundary. Explain the engineering context the team supplies, the checks that guide the task, and the decisions people own. Prefer “AI agents” in introductory copy and use “agentic engineering” for this way of working.
 
-Introduce the shared language through Chapter 1's engineering situation. Chapter 7 develops agent mechanisms and delegation. Do not make the reader memorize a glossary before encountering a problem. A fixed workflow does not become agentic merely because AI helped create it.
+Discuss **AI in products** as part of product behavior, such as prediction or perception. Spell out **large language model (LLM)** at first use when the technology matters. Introduce terms through decisions familiar to the reader. [Curriculum terminology](CURRICULUM-MAP.md#terminology-and-introduction-sequence).
+
+## The course and the recurring example
+
+The opening introduces the product and its engineering environment. The workshop gives the reader shared context through one fictional four-way traffic intersection. It establishes who uses and operates the intersection, what the city wants to improve, what remains uncertain, and which observations and descriptions could help. Subsequent chapters lead with a transferable engineering method or decision and use the case to make it concrete. [Reference intersection](v3/REFERENCE-INTERSECTION.md) · [T1 teaching sources](v3/case-study/README.md).
+
+Carry forward the information the next chapter needs. Follow intent and observations into maintained engineering sources, an executable model, and a result the team can interpret. Show how findings can change an initiative or update the sources as well as inform a specification. As the work moves toward the whole product, use the same approach with more disciplines, dependencies, and evidence. Identify which paths depend on each other, where work can proceed in parallel, and when a finding sends the team back.
+
+The closing chapter follows the decisions through to a useful release and then explains ideas the reader can apply elsewhere. Develop software-driven product development, agentic engineering, and context engineering using moments the reader already knows. [Closing chapter brief](https://github.com/And-Gu/executable-engineering-lab/issues/82).
 
 ## Content and reading design
 
-The owner approved **four parts and fourteen chapters** for the V3 editorial sequence on 2026-11-16, including a new physical/product-integration chapter between reviewable increments and verification/authority. The published V2 chapter preview retains its historical navigation until a separate publication decision. Each chapter has a distinct engineering question, reader outcome, example and next question. Parts express a progression in understanding, not arbitrary content buckets. Keep the grouping consistent on Learn and in chapter navigation.
+Write clear, practical American English. Open with an engineering decision the reader can recognize. Give each chapter a distinct learning gain and a useful handoff. Put supporting detail near the claim it explains, with source links for readers who want to inspect the work. Use concept cards or chapter overviews where they help the reader make sense of the material. [Editorial guide](EDITORIAL-GUIDE.md).
 
-Start with a recognizable situation and place a useful visual early. Put explanation beside the model, comparison or relationship it explains. Use optional interaction for prediction, variation, inspection or comparison; core understanding must remain available without an account or local setup.
+Use explanatory graphics beside the ideas they clarify. Preserve the dark reader identity, readable sans-serif type, warm text, and restrained teal and gold. Use interaction when it lets readers predict, vary an input, inspect a relationship, or compare results. Offer a readable explanation alongside it and support narrow screens and keyboard use. Label illustrations, calculated teaching results, and observed evidence according to what they establish. [Chapter style guide](CHAPTER-STYLE-GUIDE.md).
 
-The document-as-code work supplies reading principles: situation before terminology, a readable prose column, clear course location, optional deeper references, compact chapter information and meaningful previous/next destinations. Its later local decision to remove six-tile summaries is adopted for the Chapter 1 pilot. An overview is optional where it helps; six tiles are not a universal requirement for new or revised chapters. Existing chapter panels remain until their own review.
+Knowledge checks ask readers to use a decision or distinction taught by the chapter. Give feedback for each answer and place the check where the reader has what they need to reason about it. [Learning activities and quiz rules](v3/learning/README.md).
 
-Preserve the front page's dark theme, sans-serif typography, warm white text, teal and gold distinctions, and subtle patterns. The main visual task is to explain engineering. Avoid diagrams that imply measured schedules, automated approvals or implemented agents when none exist.
+## Published editions and editorial baseline
 
-The [chapter style-guide proposal](CHAPTER-STYLE-GUIDE.md) records the reusable reading patterns and proposed refinements. Chapter 1 is its main implemented reference; the proposal does not authorize automatic migration of the remaining chapters.
+Published chapter text is the approved editorial baseline. The curriculum map records the sequence in use on the website, and the active manuscript index identifies the published course sources. Handle proposed revisions to the text or structure through the repository's review and publication workflow. [Current curriculum map](CURRICULUM-MAP.md) · [Active manuscript index](v3/manuscripts/revised/INDEX.md) · [Delivery workflow](../README.md#delivery-commands-and-ownership).
 
-For the Chapter 1 pilot:
+The current V3 course uses the intersection model as its interactive example. Learn lists the original single-sensor lessons, the V2 Chapter 1 reader pilot, and the V2 Engineering Data article under earlier courses and experiments. *Building the Machine That Builds the Machine* is companion reading. [Learn](https://and-gu.github.io/executable-engineering-lab/learn/) · [Companion article](v3/bonus/building-the-machine-that-builds-the-machine.md).
 
-- Open with a new monitoring product whose use and design are still uncertain.
-- Show product-system work and engineering-environment work together.
-- Let a reader follow illustrative findings into changes to both systems.
-- Explain executable models, software-driven workflows and the distinct roles of AI in context.
-- Show different engineering feedback cycles without invented durations or productivity claims.
-- Close with a decision about which uncertainty to investigate next.
-- Use a responsive course sidebar, collapsed navigation on small screens and optional chapter information. Link planned chapters to the learning map rather than nonexistent pages.
+## Source history
 
-## Boundaries and current scope
-
-The owner authorized updating this direction and implementing Chapter 1 as a local reader preview on 15 November 2026. The noncolliding route is `/learn/v2/01-new-engineering-paradigm/`. Preserve the original `/learn/01-engineering-intent/` lesson and its fragments. Other chapter content and layouts wait for pilot review.
-
-Keep preview articles separate from the published-article registry and label them accurately. Home and Learn must provide a working route into the pilot. Its scenarios are conceptual illustrations, not numerical simulations, measured observations or agent-run transcripts. The existing single-sensor model remains the working executable lab.
-
-Do not change the canonical V0 sources, calculation, evidence contract or existing lesson routes for this editorial pilot. New physical demonstrations and authentic agent runs require separately scoped implementation. A local preview and passing checks do not constitute publication approval.
-
-## Review questions
-
-Can a reader explain what is changing in engineering practice, why it helps the team and what practical work it requires? Are models, agentic work, software-driven delivery and physical behavior all visible? Does the terminology clarify rather than dominate? Does each graphic reduce the work of understanding? Can the reader distinguish an illustration, a working example and a planned capability?
-
-Review Chapter 1 for these qualities before applying the layout to other chapters.
-
-## Publication authorization — 15 November 2026
-
-After the session changes were committed, the owner explicitly requested publication. Publish the reviewed front page, Learn navigation and Chapter 1 reader preview while retaining its editorial preview status. This does not approve the remaining chapter migrations or publication of the separate v3 manuscripts and research archive.
-
-## V3 course reference decision — 15 November 2026
-
-The owner confirmed that the **four-way traffic intersection** is the **single recurring system example** for the owner-approved fourteen-chapter V3 curriculum in [CURRICULUM-MAP.md](CURRICULUM-MAP.md). Read [the reference contract](v3/REFERENCE-INTERSECTION.md) and [the first four-chapter editorial review](v3/CHAPTERS-01-04-EDITORIAL-REVIEW.md) before writing further V3 prose.
-
-**This supersedes the example choice for future V3 chapter content only.** The already published Chapter 01 **reader preview** and front-page example currently use a conceptual condition-monitoring device; they remain as published historical/current site content until a separately reviewed, explicitly authorized rewrite/deployment. The original DMS V0 engineering demonstrator and its checks also remain unchanged. Do **not** use the monitoring vignette as a second, parallel V3 instructional product story.
-
-Keep the site's approved argument, audience, dark reader visual identity, two co-evolving systems, software-driven engineering and AI distinctions. Use the same intersection to show a greenfield idea evolving through information models, experimentation, data, specification, agent work, integration, evidence, delivery and later changes. The illustrative teaching scenario is **not** a real traffic engineering design, deployed controller or safety qualification.
-
-## Approved V3 course restructuring — 16 November 2026
-
-The owner approved a fourteen-chapter progression (see [curriculum authority](CURRICULUM-MAP.md) and [migration mapping](v3/CHAPTER-MIGRATION-13-TO-14-2026-11-16.md)). New **09 — From Models to an Integrated Product** bridges the conceptual/software model and real product integration. V&V (10) and governance/engineering authority (11) precede detailed continuous engineering/factory operation (12), with reuse (13) and a decision-based capstone (14). This pedagogical sequence must **not** imply that verification, integration, risk or security begin late in an actual project.
-
-The previous thirteen-chapter manuscripts remain preserved **unapproved editorial source drafts**. The new Ch09 has an [approved position and purpose](v3/CHAPTER-09-INTEGRATION-BRIEF-2026-11-16.md) but **no completed full manuscript**. Neither the website, its published V2 curriculum navigation, nor the V0 teaching engine is changed by this planning decision. Course publication needs separate approval.
-
-## Agentic feedback and deterministic models — editorial direction (17 November 2026)
-
-**Value proposition:** Executable engineering is not impressive because a deterministic software calculation returns the same output for the same defined inputs and state. That is normally an expected property, not a product benefit to market. A stochastic model can also be replayed with controlled seeds; some ML inference is deterministic under specified conditions. State the computation and environment precisely when the distinction matters.
-
-**What changes engineering work:** A well-defined model, explicit behavior checks and fast tool feedback let an engineer or an authorized AI agent propose a change, execute it, detect a failed criterion, refine the solution and rerun the checks. The agent can manage a **bounded end-to-end flow**, rather than needing a person to issue every intermediate task. This is feedback for the current work, **not automatic retraining of the underlying AI model**.
-
-**Two connected loops:**
-
-- **Inner / executable feedback:** implementation, model execution, behavioral/invariant/regression checks, failure analysis and correction. Grant bounded agent autonomy where criteria are relevant, sufficiently independent of the proposed change and protected from unreviewed manipulation. Check valid and negative cases; a green build or rewritten expectation is not an engineering result.
-- **Outer / engineering validity:** product intent, stakeholder needs, model fidelity, integration across disciplines, physical and operational evidence, safety/security implications, authority and change eligibility. Humans and suitable experimental/physical evidence resolve questions that the model's tests cannot answer.
-
-**Comparability:** Keep this concept where it is meaningful: Chapter 05's data and experiment-design question asks whether two outputs have compatible metric definitions, units, configurations and conditions. A repeatable algorithm does not establish that two experiments may be interpreted as a controlled comparison.
-
-**Cross-site consistency:** Homepage and Chapters 04, 05, 07 and 12 should lead with this capability/feedback story, not tool-selling phrases such as "comparable and reproducible" used without an actual engineering decision. The V3 **fictional four-way traffic intersection** is the core example; the older published V2 monitoring-device reader pilot remains a separate historical asset. Never imply that a sample agent workflow, physical interface experiment or qualified controller was executed when it was only proposed.
-
-**Editorial guardrail:** Explain determinism once near the executable model. Thereafter show the decisions and capabilities that automated feedback enables. Use evidence boundaries at the claims they affect, without repeating broad AI disclaimers after every paragraph.
+The owner-facing brief, the review rationale, and the earlier curriculum migration record show how the site and course developed. [Original brief](https://chatgpt.com/space/page_52692f0497f48191bc7e6b4a254696a0) · [Revised brief and review rationale](https://chatgpt.com/space/page_ddc0b4dd8ea88191afe241eed2019b95) · [Historical curriculum migration](v3/CHAPTER-MIGRATION-13-TO-14-2026-11-16.md).
