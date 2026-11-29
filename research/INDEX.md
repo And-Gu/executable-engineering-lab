@@ -21,7 +21,8 @@
 | EEL-R-Q86-08 | [Release readiness and delivery metrics](v3/2026-11-23-course-quality/theme-08.md) | 13, 14 · Eligible requests, elapsed time, parallel waits and upkeep | November 23, 2026. Primary-source review with limits and placement. |
 | EEL-R-Q86-09 | [Verification, validation and authority](v3/2026-11-23-course-quality/theme-09.md) | 10, 11, 12, 14 · Configuration, intended use and accountable judgment | November 23, 2026. Primary-source review with limits and placement. |
 | EEL-R-Q86-10 | [Adoption, costs and expectations](v3/2026-11-23-course-quality/theme-10.md) | 1, 13, companion · Activity, releases, use and procurement | November 23, 2026. Primary-source review with limits and placement. |
-| EEL-R-2026-11-28-117 | [System modeling tools and source access](v3/2026-11-28-intersection-modeling-tools.md) | 2 · SysML v2, Cameo Systems Modeler, Teamwork Cloud, Syside Editor, Document as Code | Primary documentation checked November 28, 2026. |
+| EEL-R-2026-11-28-117 | [System modeling tools and source access](v3/2026-11-28-intersection-modeling-tools.md) | 2 · Technical baselines, SysML v2, Cameo Systems Modeler, Teamwork Cloud, Syside Editor, Document as Code | Primary documentation checked November 28, 2026. |
+| EEL-R-2026-11-29-INTERSECTION | [Intersection observations and control concepts](v3/2026-11-29-intersection-observation-and-operations.md) | 2 · Movement counts, road-user waits, traffic detectors, signal phases, queue modeling | Primary documentation checked November 29, 2026. |
 
 **Reference decision (2026-11-15):** The owner selected the fictional **four-way traffic intersection** as the sole recurring V3 system case; see [reference contract](../project/v3/REFERENCE-INTERSECTION.md). The already published condition-monitoring Chapter 01 preview and legacy DMS V0 lab remain unchanged; do not make them a second V3 case. Research references should support the **engineering claims**, not supply unverified intersection measurements or generic quotation decoration.
 
@@ -32,7 +33,7 @@ Resolve destinations against the [current curriculum](../project/CURRICULUM-MAP.
 | Chapter | Research question and starting evidence |
 | --- | --- |
 | 01 · The New Engineering Paradigm | Change propagation and the cost of maintaining feedback. R01, R02, R08 and R12. |
-| 02 · Setting Up the Intersection Workshop | Scope, stakeholder questions and the boundary of the first prototype. Use the intersection contract and EEL-R-2026-11-28-117 for the model and tool examples. |
+| 02 · Setting Up the Intersection Workshop | Scope, stakeholder questions, field observations, and the first prototype. Use the intersection contract, EEL-R-2026-11-29-INTERSECTION for observation and control concepts, and EEL-R-2026-11-28-117 for modeling tools and baselines. |
 | 03 · Planning Under Uncertainty | Information that can change the next investigation or investment. Keep exploratory commitments distinct from release decisions. |
 | 04 · Engineering Knowledge as Code | Typed design links, model semantics, heterogeneous records, and change impact. R01 and R03; consult the original SysML and digital-thread sources. |
 | 05 · Learning Through Models and Prototypes | Experimental inputs, assumptions, a trace and the context for using a model result. Consult the original model-fidelity and simulation sources. |
