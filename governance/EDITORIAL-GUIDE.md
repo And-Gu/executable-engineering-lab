@@ -24,11 +24,11 @@ Use *Document as Code* as a reference for pacing and continuity. In [From a docu
 
 ## Tone and point of view
 
-Write with the warmth and precision of an experienced colleague. Give the reader credit for knowing why a familiar practice took hold. Complete specifications protect teams from costly rework. That is a good reason to want them, and it makes the question of when a new product's requirements become knowable worth discussing. Acknowledging what the reader is responsible for gives the writer room to challenge how the organization works.
+Write with the warmth and precision of an experienced colleague. Take seriously the reasons people work as they do. Teams ask for complete specifications because rework can be costly. A reader who shares that concern has a reason to consider which requirements can be settled early and which depend on what the teams discover together.
 
-Name the person when their perspective matters. The engineer can change an assumption. The operator can report what happened. The agent can propose a requirement, while the engineer reviews the source and the test that would establish whether it holds. Concrete verbs help readers follow both the work and the decisions people retain.
+When a sentence sounds strained, try saying what you mean to a colleague. If one team revised a requirement and another is still using the earlier version, say so. Readers can then follow the implications for the whole development effort. A striking description that they have to translate back into ordinary English makes that harder.
 
-Use “you” when inviting a reader to inspect something they can actually see or try. Use “the team” or a specific role for actions inside the case. Vary the pace. A short sentence can give a finding room to land. The next one can explain the conditions that made it possible. Keep one main movement in a paragraph and place supporting detail near the claim it qualifies.
+Use “you” where the reader really has a choice to make or a result to inspect. Give an explanation the space it needs. If a decision in one discipline affects several others, help the reader understand what each team knew and how the decision reached them. Read two paragraphs aloud together. Where they sound like a series of separate points, restore the connection you would naturally explain in conversation.
 
 Introduce specialized terms through a familiar task. Expand “large language model (LLM)” on first use when the technology matters. “AI agents” works well as an introduction to delegated work. Readers can meet *agentic engineering* once the article has shown what the engineer delegates, what the agent can inspect, and who accepts the result.
 
