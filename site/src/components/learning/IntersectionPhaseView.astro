@@ -1,5 +1,5 @@
 ---
-import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
+import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
 import { runQueue } from '../../../../models/intersection/queue.mjs';
 const scenario = inputs.scenarios.find(item => item.id === 'B')!;
 const first = runQueue(inputs, scenario.arrivals)[0];
@@ -23,7 +23,7 @@ const first = runQueue(inputs, scenario.arrivals)[0];
   <noscript><p>The first slot of scenario B is shown above. Enable JavaScript to explore the remaining slots; the complete input sequence is available in the table below.</p></noscript>
 </section>
 <script>
-  import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
+  import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
   import { runQueue } from '../../../../models/intersection/queue.mjs';
   import { phaseLabels } from './queue-timeline';
 

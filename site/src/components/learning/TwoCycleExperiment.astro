@@ -1,6 +1,6 @@
 ---
-import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
-import record from '../../../../project/v3/case-study/two-cycle-run.json';
+import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
+import record from '../../../../models/intersection/case-study/two-cycle-run.json';
 const source = 'https://github.com/And-Gu/executable-engineering-lab/blob/973ff66ebb06daafbd2ddaf35682e0e8da2bffd7/project/v3/case-study/two-cycle-run.json';
 ---
 <figure id="two-cycle-experiment" class="queue-experiment" aria-labelledby="two-cycle-title">
@@ -34,7 +34,7 @@ const source = 'https://github.com/And-Gu/executable-engineering-lab/blob/973ff6
   <figcaption>A north–south green opens slot 9. Read both sides of that boundary to see which vehicles carried over. <a href={source}>Saved run and source revisions</a></figcaption>
 </figure>
 <script>
-  import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
+  import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
   import { runTwoCycles } from '../../../../models/intersection/queue.mjs';
 
   const figure = document.querySelector<HTMLElement>('#two-cycle-experiment');

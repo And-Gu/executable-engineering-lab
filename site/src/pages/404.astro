@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/ResourceLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Page not found" section="404" heading="Page not found"
+  description="This address does not lead to a page in the current edition.">
+  <p><a href={base + 'learn/'}>Browse the article chapters</a></p>
+</Layout>

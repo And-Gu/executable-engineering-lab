@@ -12,6 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'static',
   redirects: {
+    '/learn/v2/01-new-engineering-paradigm': base + '/learn/v3/01-the-new-engineering-paradigm/',
     '/learn/v3/14-managing-engineering-knowledge-at-scale': wrapUp,
     '/learn/v3/15-choosing-the-next-engineering-capability': wrapUp,
   },

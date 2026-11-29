@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
+import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
 import { moveArrival, runQueue } from '../../../../models/intersection/queue.mjs';
 import { makeTimeline } from './queue-timeline';
 

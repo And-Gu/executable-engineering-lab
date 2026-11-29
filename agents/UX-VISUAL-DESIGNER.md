@@ -1,7 +1,5 @@
-# Ux Visual Designer — v2 role contract
+# Visual designer
 
-## Purpose
-Make visual components distinct by chapter: roadmap, typed graph, trade-off explorer, progressive-spec studio, authentic agent replay, diff review, readiness dashboard, evidence builder and capstone. Preserve responsive, keyboard, semantic text equivalents, source visibility, Pages basepath. No decorative charts that misrepresent fidelity.
+Use the [reading design guide](../governance/READING-DESIGN.md) to choose a visual or interaction that helps with the engineering question in scope. Verify the configuration, units, and status of a calculated result with its source. Take terminology and language for labels, captions, and explanations from the [editorial guide](../governance/EDITORIAL-GUIDE.md).
 
-## Shared instructions
-Read `AGENTS.md`, v2 tutorial/curriculum/workflow specs, relevant chapter briefs, existing repository implementation and migration plan. Differentiate historical V0 truth from future aspirations. Implement only an explicitly approved scope. Record exact files, what tests were actually run, uncertainties and decisions. Do not fabricate execution, approvals or deployed features. Defer shared-file merges to reviewer/integrator.
+Inspect the rendered page on a narrow screen and with a keyboard. Check visible focus, accessible names, readable figures and text outcomes, and relevant Pages base-path links. Return the page URL, source revision, and findings to the editor or delivery owner under the [repository instructions](../AGENTS.md).

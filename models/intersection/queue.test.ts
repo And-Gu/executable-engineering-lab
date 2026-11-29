@@ -2,10 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import inputs from '../../project/v3/case-study/model-inputs-v1.json';
+import inputs from './case-study/model-inputs-v1.json';
 import { moveArrival, runQueue, runTwoCycles } from './queue.mjs';
 
-const trace = readFileSync(new URL('../../project/v3/case-study/trace-v1.csv', import.meta.url), 'utf8')
+const trace = readFileSync(new URL('./case-study/trace-v1.csv', import.meta.url), 'utf8')
   .trim().split(/\r?\n/).slice(1);
 const clustered = inputs.scenarios.find(s => s.id === 'B')!.arrivals;
 
@@ -41,8 +41,8 @@ describe('fixed-phase intersection experiment', () => {
   });
 
   it('reproduces the published two-cycle record from its identified sources', () => {
-    const runner = new URL('../../project/v3/case-study/run-two-cycles.mjs', import.meta.url);
-    const saved = new URL('../../project/v3/case-study/two-cycle-run.json', import.meta.url);
+    const runner = new URL('./case-study/run-two-cycles.mjs', import.meta.url);
+    const saved = new URL('./case-study/two-cycle-run.json', import.meta.url);
     expect(execFileSync(process.execPath, [fileURLToPath(runner)], { encoding: 'utf8' })).toBe(readFileSync(saved, 'utf8'));
   });
 

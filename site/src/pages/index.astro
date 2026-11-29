@@ -1,10 +1,8 @@
 ---
 import CourseOverview from '../components/CourseOverview.astro';
 import HomeLayout from '../layouts/HomeLayout.astro';
-import { chapters, chapterPreviews, v2Chapters } from '../data/chapters';
 
 const base = import.meta.env.BASE_URL;
-const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.length;
 ---
 
 <HomeLayout
@@ -15,12 +13,12 @@ const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.
     <div>
       <p class="kicker">Engineering transformation · Software-driven practices · AI</p>
       <h1 id="page-title">Engineering must evolve. <br /><span>So must how we engineer.</span></h1>
-      <p class="deck">Markets expect shorter development cycles, more frequent improvements and higher quality. Software-inspired practices are spreading across electronics, physical products and systems engineering; AI introduces new ways to explore, implement and evaluate changes. This course asks how teams might deliver useful changes faster and at lower cost while maintaining evidence about the whole product.</p>
+      <p class="deck">Markets expect shorter development cycles, more frequent improvements and higher quality. Software-inspired practices are spreading across electronics, physical products and systems engineering; AI introduces new ways to explore, implement and evaluate changes. This article asks how teams might deliver useful changes faster and at lower cost while maintaining evidence about the whole product.</p>
       <p class="principle">We build the machine that builds the machine: improve the engineering environment alongside the product.</p>
     </div>
     <aside class="destination" aria-label="The engineering question">
       <p class="label">Two entry points</p>
-      <p>Start with <a href={`${base}learn/v3/01-the-new-engineering-paradigm/`}>Chapter 1</a> for the executive overview, then <a href={`${base}learn/v3/02-introducing-the-engineering-challenge/`}>Chapter 2</a> to meet the fictional intersection case used throughout the course.</p>
+      <p>Start with <a href={`${base}learn/v3/01-the-new-engineering-paradigm/`}>Chapter 1</a> for the executive overview, then <a href={`${base}learn/v3/02-introducing-the-engineering-challenge/`}>Chapter 2</a> to meet the people and questions behind the intersection example.</p>
     </aside>
   </section>
 
@@ -106,7 +104,7 @@ const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.
   </section>
 
   <section class="concepts" aria-labelledby="concepts-title">
-    <h2 id="concepts-title">Concepts in this course</h2>
+    <h2 id="concepts-title">Ideas in the article</h2>
     <div class="notes">
       <section class="note" aria-labelledby="collaboration-title">
         <h3 id="collaboration-title">Make ideas<br />executable.</h3>
@@ -143,23 +141,6 @@ const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.
     </div>
   </section>
 
-  <section class="archive" aria-labelledby="reading-title">
-    <details class="course-directory" id="published-lessons">
-      <summary id="reading-title"><span class="label">Archive</span>{' '}Earlier courses and experiments <span class="archive-count">{archivedPageCount} pages</span></summary>
-      <div class="directory-content">
-        <h3 id="published-v2">Earlier previews and articles</h3>
-        <ul class="article-list">
-          {chapterPreviews.map(chapter => <li><a href={`${base}learn/${chapter.path}/`}>{chapter.title} <span class="archive-kind">V2 reader preview</span></a></li>)}
-          {v2Chapters.map(chapter => <li><a href={`${base}learn/${chapter.path}/`}>{chapter.title} <span class="archive-kind">V2 article</span></a></li>)}
-        </ul>
-        <h3>Original single-sensor course</h3>
-        <ol id="learning-path" class="lesson-list">
-          {chapters.map(chapter => <li><a href={`${base}learn/${chapter.path}/`}>{chapter.title}</a></li>)}
-        </ol>
-        <a class="learning-path-link" href={`${base}learn/`}>Return to the current learning path <span aria-hidden="true">→</span></a>
-      </div>
-    </details>
-  </section>
 </HomeLayout>
 
 <style>
@@ -244,21 +225,6 @@ const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.
   .resource-title > span { color: var(--home-teal); }
   .resource-description { margin-top: .5rem; color: var(--home-muted); font-size: .8125rem; line-height: 1.7; }
   .resource-routes a:hover .resource-title { color: var(--home-gold); text-decoration: underline; text-underline-offset: .3em; }
-  .archive { border-top: 1px solid var(--home-rule); padding-block: 1.25rem; }
-  .course-directory { color: var(--home-muted); font-size: .875rem; }
-  .course-directory summary { cursor: pointer; width: fit-content; padding-block: .5rem; color: var(--home-text); }
-  .course-directory summary:hover { color: var(--home-gold); }
-  .course-directory summary > .label { color: var(--home-teal); margin-inline: .5rem .75rem; }
-  .archive-count { color: var(--home-muted); margin-left: .75rem; font: .6875rem/1.5 var(--home-mono); white-space: nowrap; }
-  .directory-content { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--home-rule); background: var(--home-panel); }
-  .directory-content h3 { font-size: 1rem; font-weight: 500; color: var(--home-text); }
-  .article-list, .lesson-list { padding-left: 1.375rem; margin-block: .75rem 1.5rem; }
-  .lesson-list { columns: 2 16rem; column-gap: 2rem; }
-  .directory-content li { padding-block: .3rem; break-inside: avoid; }
-  .directory-content li a { text-decoration: underline; text-underline-offset: .25em; }
-  .archive-kind { display: inline-block; color: var(--home-muted); margin-left: .5rem; font: .6875rem/1.5 var(--home-mono); }
-  .learning-path-link { color: var(--home-teal); }
-
   @media (max-width: 900px) {
     .opening { grid-template-columns: 1fr; gap: 1.625rem; }
     .destination { max-width: 38rem; }
@@ -298,6 +264,5 @@ const archivedPageCount = chapters.length + chapterPreviews.length + v2Chapters.
     .note { display: block; }
     .note > p:last-child { margin-top: .9375rem; }
     .resource-routes { grid-template-columns: 1fr; gap: 1rem; }
-    .archive-count { display: block; margin: .5rem 0 0 1.5rem; }
   }
 </style>
