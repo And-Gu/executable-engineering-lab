@@ -8,8 +8,8 @@ export function impact(files) {
   const affected = new Set();
   for (const file of files) {
     if (/^(engineering|schemas|models|exercises)\//.test(file)) ['engineering', 'site', 'evidence'].forEach(x => affected.add(x));
-    else if (/^site\//.test(file)) affected.add('site');
-    else if (/^(research|project|chapters)\/.*\.md$/.test(file)) affected.add('editorial-isolation');
+    else if (/^(site|content)\//.test(file)) affected.add('site');
+    else if (/^(research|governance)\/.*\.md$/.test(file)) affected.add('editorial-isolation');
     else ['engineering', 'site', 'evidence', 'delivery'].forEach(x => affected.add(x));
   }
   return { affected: [...affected], checks: ['typecheck', 'build', 'unit', 'evidence', 'proposals'], policy: 'full required gate; impact is advisory', files };

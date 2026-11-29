@@ -1,0 +1,10 @@
+---
+import { sourceLink } from '../../../scripts/article-source-link.mjs';
+
+interface Props { filename: string }
+const { filename } = Astro.props;
+const href = sourceLink(filename);
+---
+{href
+  ? <a href={href}><slot /></a>
+  : <span><slot /> (working-copy source: <code>{filename}</code>)</span>}

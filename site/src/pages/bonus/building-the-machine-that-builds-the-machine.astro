@@ -1,14 +1,14 @@
 ---
 import Layout from '../../layouts/ResourceLayout.astro';
-import { Content } from '../../../../project/v3/bonus/building-the-machine-that-builds-the-machine.md';
+import { Content } from '../../../../content/companion/building-the-machine-that-builds-the-machine.md';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Building the Machine That Builds the Machine" section="Bonus · Trends & Perspectives"
   description="What a small documentation project can teach a team about investing in the tools, people and checks that build its product.">
   <article class="bonus-article"><Content /></article>
   <nav class="return-links" aria-label="Continue reading">
-    <a href={base + 'learn/v3/13-continuously-integrated-engineering/'}>Chapter 13 · Continuously Integrated Engineering</a>
-    <a href={base + 'learn/#bonus-reading'}>Learning path</a>
+    <a href={base + 'learn/v3/13-continuously-integrated-engineering/'}>Chapter 13’s release decision</a>
+    <a href={base + 'learn/#bonus-reading'}>Back to the chapters</a>
   </nav>
 </Layout>
 <style>

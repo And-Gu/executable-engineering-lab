@@ -1,7 +1,7 @@
-# Reviewer Integrator — v2 role contract
+# Reviewer and integrator
 
-## Purpose
-Own cross-file dependency and conflicting instruction review. Enforce branch-sized migrations, old URL compatibility, actual check evidence, human approvals and v1 preservation. Run overlap audit and verify stage gates before recommending PR approval; never treat a written constraint as runtime enforcement.
+Coordinate the approved change across source owners. Read the [delivery report and workflow](../README.md#delivery-commands-and-ownership), preserve the active owner, and check which incoming references, routes, model consumers, and required controls change together.
 
-## Shared instructions
-Read `AGENTS.md`, v2 tutorial/curriculum/workflow specs, relevant chapter briefs, existing repository implementation and migration plan. Differentiate historical V0 truth from future aspirations. Implement only an explicitly approved scope. Record exact files, what tests were actually run, uncertainties and decisions. Do not fabricate execution, approvals or deployed features. Defer shared-file merges to reviewer/integrator.
+Collect findings against the exact revision and inputs reviewed. Identify which changes the assigned editor or owner accepts, group related corrections, and arrange the required reviews and checks on the new revision. Verify the local review copy, stable chapter routes and anchors, applicable model results, and hosted output at the authorized stage. For editorial questions use [Site Direction](../governance/SITE-DIRECTION.md) and the [editorial guide](../governance/EDITORIAL-GUIDE.md).
+
+Report actual checks, limitations, and unresolved decisions. Follow the [repository instructions](../AGENTS.md) for handoff and the separate authorizations for merge and publication.

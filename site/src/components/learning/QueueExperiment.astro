@@ -1,6 +1,6 @@
 ---
-import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
-import observations from '../../../../project/v3/case-study/data-quality-v1.json';
+import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
+import observations from '../../../../models/intersection/case-study/data-quality-v1.json';
 import { moveArrival, runQueue } from '../../../../models/intersection/queue.mjs';
 import QueueTimeline from './QueueTimeline.astro';
 import { makeTimeline, type Direction } from './queue-timeline';
@@ -51,7 +51,7 @@ const workedView = makeTimeline(worked.id, group, original, { rows: edited, from
   </noscript>
 </section>
 <script>
-  import inputs from '../../../../project/v3/case-study/model-inputs-v1.json';
+  import inputs from '../../../../models/intersection/case-study/model-inputs-v1.json';
   import { moveArrival, runQueue } from '../../../../models/intersection/queue.mjs';
   import { directionNames, makeTimeline, phaseLabels, updateTimeline, type Comparison, type Direction } from './queue-timeline';
   const directions = ['NS', 'EW'] as const;

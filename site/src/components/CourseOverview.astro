@@ -1,12 +1,11 @@
 ---
-import { parts, v3Chapters } from "../data/v3-course";
+import { parts, chapters } from "../data/article";
 ---
 <section class="course-overview" aria-labelledby="current-course-title">
   <header class="overview-heading">
-    <h2 id="current-course-title">The course <span>· {v3Chapters.length} chapters</span></h2>
-    <a class="course-start" href={v3Chapters[0].url}>Start with Chapter 1 <span aria-hidden="true">→</span></a>
+    <h2 id="current-course-title">The article <span>· {chapters.length} chapters</span></h2>
+    <a class="course-start" href={chapters[0].url}>Start with Chapter 1 <span aria-hidden="true">→</span></a>
   </header>
-  <p class="course-intro">Begin with the changing engineering paradigm, then follow one fictional traffic intersection from uncertain intent to an integrated product and the engineering capabilities needed to sustain it.</p>
   {parts.map(part => <section class="course-part" id={`part-${Number(part.chapters[0].number)}`} aria-labelledby={`course-part-${part.chapters[0].number}-title`}>
     {part.chapters[0].number === '10' && <span id="part-8" aria-hidden="true"></span>}
     {part.chapters[0].number === '12' && <span id="part-11" aria-hidden="true"></span>}
@@ -15,10 +14,10 @@ import { parts, v3Chapters } from "../data/v3-course";
       <p class="part-range">Chapters {part.chapters[0].number}–{part.chapters.at(-1)!.number}</p>
     </header>
     <ol start={Number(part.chapters[0].number)}>{part.chapters.map(chapter => <li><article class="chapter-card">
-      <a class="chapter-link" href={chapter.url} aria-labelledby={`course-chapter-${chapter.number}-title`} aria-describedby={`course-chapter-${chapter.number}-summary`}>
+      <a class="chapter-link" href={chapter.url} aria-labelledby={`course-chapter-${chapter.number}-title`} aria-describedby={chapter.summary ? `course-chapter-${chapter.number}-summary` : undefined}>
         <p class="chapter-number">Chapter {chapter.number}</p>
         <h4 id={`course-chapter-${chapter.number}-title`}>{chapter.title}</h4>
-        <p class="chapter-summary" id={`course-chapter-${chapter.number}-summary`}>{chapter.summary}</p>
+        {chapter.summary && <p class="chapter-summary" id={`course-chapter-${chapter.number}-summary`}>{chapter.summary}</p>}
         <span class="chapter-action" aria-hidden="true">Read chapter <span>→</span></span>
       </a>
     </article></li>)}</ol>
@@ -31,7 +30,6 @@ import { parts, v3Chapters } from "../data/v3-course";
   .overview-heading h2 span { color: var(--home-gold); }
   .course-start { color: var(--home-teal); font: .75rem/1.5 var(--home-mono); text-underline-offset: .3em; }
   .course-start:hover { color: var(--home-gold); }
-  .course-intro { max-width: 75ch; margin: 1rem 0 0; color: var(--home-muted); font-size: .9375rem; line-height: 1.75; }
   .course-part { margin-top: 2rem; scroll-margin-top: 1.5rem; }
   .part-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding-bottom: .875rem; border-bottom: 1px solid var(--home-rule); }
   .part-heading h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin: 0; font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }

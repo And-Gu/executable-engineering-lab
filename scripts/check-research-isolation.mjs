@@ -4,10 +4,10 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const marker = 'EEL_RESEARCH_NOT_FOR_PUBLICATION';
-const sourceDirs = ['site/src', 'site/public', 'public'];
+const sourceDirs = ['content', 'site/src', 'site/public', 'public'];
 const outputDir = 'dist';
 const textFile = /\.(?:astro|md|mdx|html|css|js|mjs|cjs|jsx|ts|tsx|json|yaml|yml|txt|xml|svg)$/i;
-const prohibitedPaths = [/(?:\.\.\/)+research\//, /(?:^|["'])\/?research\/(?:v\d+\/|INDEX\.md|README\.md)/i];
+const prohibitedPaths = [/(?:\.\.\/)+research\//, /(?:^|["'])\/?research\//i];
 
 async function listFiles(folder) {
   let entries;
