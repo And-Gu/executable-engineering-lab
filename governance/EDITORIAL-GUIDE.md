@@ -4,13 +4,15 @@
 
 Write in clear American English for someone who leads product development across team boundaries. They may be a chief engineer, a technical lead, or a manager. What they share is responsibility for a product whose design decisions span several disciplines. Assume they know what it costs to change an agreed design. Give them enough context to follow a method from outside their own specialty.
 
-Keep a question this reader can use in view. What could their teams investigate or decide together that is difficult today? Show the engineering reason as the argument develops. A senior engineer should be able to inspect the assumptions, and a manager weighing an investment should be able to see what capability it would buy. Where a derivation would interrupt the argument, link to the source that lets an interested reader go further. The [site direction](SITE-DIRECTION.md) sets out the article's purpose and engineering concepts.
+The article teaches the principles behind changing how products are developed. Explain the idea in terms an experienced reader can follow, show how it works across disciplines, and bring out a possibility the reader can now understand and evaluate. A senior engineer should be able to inspect the assumptions, and a manager weighing an investment should be able to see what capability it would buy. Where a derivation would interrupt the argument, link to the source that lets an interested reader go further. The [site direction](SITE-DIRECTION.md) sets out the article's purpose and engineering concepts.
 
 ## Give the reader a reason to keep reading
 
 Match the opening to the scale of the engineering idea. When a chapter introduces a change in product development, give the reader an early sense of what is changing across teams, why the familiar way of working is under pressure, and what engineers might now be able to do together. A principle can carry a whole introduction in its own right. Choose the starting point that best serves the argument.
 
-Be precise about the predicament. A team developing a product no one has built can be asked to deliver complete requirements before it has permission to explore the product. Which requirements can it reasonably know at that point? Which will only become clear when engineers from different disciplines can try an idea and compare what they learn? That distinction explains why a different way of organizing development might matter.
+Choose a heading that tells the reader what the section covers. An opening can state a principle, describe a familiar practice, set two reasonable expectations side by side, trace a consequence, or introduce a capability. Choose the form that makes the idea easiest to teach. A direct question is useful where the author goes on to examine the answer.
+
+Be precise about the predicament. A team developing a product no one has built can be asked to deliver complete requirements before it has permission to explore the product. Some of those requirements may only emerge once several disciplines have compared possible designs. Allowing that comparison to inform the specification changes both the order of the work and the choices still open to the team.
 
 Disconnected documents pose a related problem. Each discipline can keep its own account up to date while the product team struggles to see which decisions still hold across those accounts. Under pressure to develop faster, a team may improve how quickly it produces each document and still have to wait for several disciplines to reconcile their accounts before a decision can go ahead. Connected engineering information matters because it can change when the team discovers a disagreement and who can act on it. Choose the relationship that belongs to the chapter. A chapter can follow one of these questions as far as its subject warrants.
 
@@ -38,7 +40,7 @@ Name the source of a conclusion, such as an arrival record, a simulation result 
 
 A reader responsible for several teams needs to know how far a claim travels. Distinguish what a team observed, what you infer from it, and what another organization could try. If an approach might shorten development time, explain which wait it could remove and which dependencies would still set the pace. Use a measured result only where the source supports it. A possibility can be worth exploring while its value is still an open question.
 
-Choose technical depth by what the reader needs to understand the argument. Explain a term when two disciplines use it differently or when its meaning changes the decision. A heading should help readers find the question they came for. By the end of that section they should have an answer, or understand what the team would need to learn next.
+Choose technical depth by what the reader needs to understand the argument. Explain a term when two disciplines use it differently or when its meaning changes the decision. Name sections so readers can find a subject, an argument, or a decision they want to return to.
 
 ## Give the reader somewhere useful to go
 
@@ -55,6 +57,7 @@ Use [reading design](READING-DESIGN.md) when deciding how a card, link, or inter
 ## Read the passage back
 
 - Read the title and opening, then stop. What principle is the chapter introducing? Can a reader explain why it matters to the people developing the product? If their answer only describes an incident, bring the larger argument into view.
+- When comparing treatments, name the principle each one teaches and the change in practice the reader can now explain. Point to the passage that connects the two. If the text stops at a familiar problem, develop the explanation of what the team could do differently and why it would work. Then assess how the voice and pacing help the argument.
 - Read the last two sentences of one section with the first two of the next. Which fact, question, or consequence crosses the break? If the answer lives only in the author's notes, put that connection on the page.
 - Check a technical claim against its source. Does the sentence distinguish what ran, what someone observed, and what the team only proposes? Keep a qualification where it affects the interpretation.
 - If the passage uses an example, read it once without that example. Can you still follow the idea? Restore the details that make the idea tangible and trim the details that just make the case longer.
