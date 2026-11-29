@@ -35,17 +35,23 @@ const previous = chapters[index - 1], next = chapters[index + 1];
 const base = import.meta.env.BASE_URL;
 type Heading = { depth: number; slug: string; text: string };
 const headings: Heading[] = chapter.getHeadings().filter((h: Heading) => h.depth === 2);
-const activities: string[] = [];
-if (current.id === 'eel-v3-ch01-new-paradigm') activities.push('investment-feedback');
-if (current.id === 'eel-v3-ch02-intersection-challenge') activities.push('intersection-structure', 'arrival-patterns');
-if (current.id === 'eel-v3-ch04-engineering-knowledge') activities.push('intersection-structure', 'change-impact-figure');
-if (current.id === 'eel-v3-ch05-models-prototypes') activities.push('engineering-loop', 'initiative-before', 'intersection-model', 'initiative-after');
-if (current.id === 'eel-v3-ch06-engineering-data') activities.push('two-cycle-experiment');
-if (current.id === 'eel-v3-ch09-reviewable-increments') activities.push('digital-thread');
-if (current.id === 'eel-v3-ch11-verification-evidence') activities.push('integrated-change');
-if (current.id === 'eel-v3-ch13-continuous-engineering') activities.push('release-readiness');
-if (current.id === 'eel-v3-ch14-course-wrap-up') activities.push('engineering-capability-flow', 'evidence-handoffs');
-const sections = chapterSections(await chapter.compiledContent(), activities);
+const views = {
+  'investment-feedback': InvestmentFeedback,
+  'change-impact-figure': ChangeImpactFigure,
+  'intersection-model': QueueExperiment,
+  'arrival-patterns': ArrivalPatterns,
+  'intersection-structure': IntersectionStructure,
+  'engineering-loop': EngineeringLearningLoop,
+  'initiative-before': QueueInitiative,
+  'initiative-after': QueueInitiative,
+  'two-cycle-experiment': TwoCycleExperiment,
+  'digital-thread': DigitalThread,
+  'integrated-change': IntegratedChange,
+  'release-readiness': ReleaseReadiness,
+  'engineering-capability-flow': EngineeringCapabilityFlow,
+  'evidence-handoffs': EvidenceHandoffs,
+};
+const sections = chapterSections(await chapter.compiledContent(), views);
 const contents = sections.flatMap(section => {
   if (section.kind === 'prose') return headings.filter(h => section.content.includes(`<h2 id="${h.slug}"`));
   return section.content === 'intersection-model' ? [{ depth: 2, slug: 'arrival-experiment', text: 'Move one arrival' }] : [];
@@ -66,26 +72,18 @@ const sourceUrl = sourceLink('content/chapters/' + current.filename);
   <article class="chapter-body">
     {sections.map(section => {
       if (section.kind === 'prose') return <Fragment set:html={section.content} />;
-      if (section.content === 'investment-feedback') return <InvestmentFeedback />;
-      if (section.content === 'change-impact-figure') return <ChangeImpactFigure />;
-      if (section.content === 'intersection-model') return <QueueExperiment />;
-      if (section.content === 'arrival-patterns') return <ArrivalPatterns />;
-      if (section.content === 'intersection-structure') return <IntersectionStructure />;
-      if (section.content === 'engineering-loop') return <EngineeringLearningLoop />;
       if (section.content === 'initiative-before') return <QueueInitiative stage="before" />;
       if (section.content === 'initiative-after') return <QueueInitiative stage="after" />;
-      if (section.content === 'two-cycle-experiment') return <TwoCycleExperiment />;
-      if (section.content === 'digital-thread') return <DigitalThread />;
-      if (section.content === 'integrated-change') return <IntegratedChange />;
-      if (section.content === 'release-readiness') return <ReleaseReadiness />;
-      if (section.content === 'engineering-capability-flow') return <EngineeringCapabilityFlow />;
-      if (section.content === 'evidence-handoffs') return <EvidenceHandoffs />;
-      throw new Error(`Unknown chapter activity: ${section.content}`);
+      const View = views[section.content];
+      return <View />;
     })}
   </article>
   <nav class="chapter-paging" aria-label="Previous and next chapters">{previous && <a rel="prev" href={previous.url}>← {previous.title}</a>}{next && <a rel="next" href={next.url}>{next.title} →</a>}</nav>
   <p class="publication-note">
-    {sourceUrl && <a href={sourceUrl}>Chapter source{process.env.ARTICLE_SOURCE_BASE_URL ? ' in this preview' : ` at ${sourceState.revision.slice(0, 7)}`}</a>}
+    {sourceUrl
+      ? <a href={sourceUrl}>Chapter source{process.env.ARTICLE_SOURCE_BASE_URL ? ' in this preview' : ` at ${sourceState.revision.slice(0, 7)}`}</a>
+      : <span>Working-copy source: <code>{'content/chapters/' + current.filename}</code></span>}
+    {sourceState.dirty && <span> · Working-tree preview</span>}
   </p>
 </main>
 </div><footer class="reading-shell site-footer"><a href={base+'learn/'}>Article chapters</a><AuthorAttribution /></footer>

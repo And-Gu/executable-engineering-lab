@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { chapters, articleChapters } from './article';
 import { chapterSections } from './chapter-sections';
@@ -25,31 +24,25 @@ describe('published article navigation and models', () => {
     expect(chapters.map(chapter => chapter.slug)).toEqual(expect.arrayContaining(original));
   });
 
-  it('keeps the executable markers in their published chapters', () => {
-    const slots: Record<string, string[]> = {
-      '01': ['investment-feedback'],
-      '02': ['intersection-structure', 'arrival-patterns'],
-      '04': ['intersection-structure', 'change-impact-figure'],
-      '05': ['engineering-loop', 'initiative-before', 'intersection-model', 'initiative-after'],
-      '06': ['two-cycle-experiment'],
-      '09': ['digital-thread'],
-      '11': ['integrated-change'],
-      '13': ['release-readiness'],
-      '14': ['engineering-capability-flow', 'evidence-handoffs'],
-    };
-    for (const chapter of chapters) {
-      const source = readFileSync(new URL('../../../content/chapters/' + chapter.filename, import.meta.url), 'utf8');
-      const activities = slots[chapter.number] ?? [];
-      const found = chapterSections(source, activities).filter(s => s.kind === 'activity');
-      expect(found.map(s => s.content)).toEqual(activities);
-    }
+  it('takes model views from the manuscript when a view moves between chapters', () => {
+    const views = { 'intersection-model': true, 'digital-thread': true };
+    const model = '<!-- interactive: intersection-model -->';
+    const thread = '<!-- interactive: digital-thread -->';
+    const placed = (html: string) => chapterSections(html, views)
+      .filter(section => section.kind === 'activity').map(section => section.content);
+    expect([placed(model), placed(thread)]).toEqual([['intersection-model'], ['digital-thread']]);
+    expect([placed(''), placed(thread + model)]).toEqual([[], ['digital-thread', 'intersection-model']]);
   });
 
-  it('rejects missing, repeated or unregistered model views', () => {
+  it('rejects unknown and repeated views while keeping code examples as prose', () => {
+    const views = { 'intersection-model': true };
     const mark = '<!-- interactive: intersection-model -->';
-    expect(() => chapterSections('prose', ['intersection-model'])).toThrow(/Missing/);
-    expect(() => chapterSections(mark + mark, ['intersection-model'])).toThrow(/repeated/);
-    expect(() => chapterSections(mark, [])).toThrow(/Unexpected/);
+    expect(() => chapterSections(mark + mark, views)).toThrow(/Repeated/);
+    for (const name of ['misspelled', 'intersection model', 'constructor']) {
+      expect(() => chapterSections(`<!-- interactive: ${name} -->`, views)).toThrow(/Unknown/);
+    }
+    const example = '<code>&lt;!-- interactive: example --&gt;</code>';
+    expect(chapterSections(example, views)).toEqual([{ kind: 'prose', content: example }]);
   });
 
   it('reads publication state and keeps slug independent of title or filename', () => {

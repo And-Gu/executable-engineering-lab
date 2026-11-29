@@ -12,7 +12,7 @@ The purpose is to support informed adoption in R&D. Teams should be able to expl
 
 ## The engineering argument
 
-Begin with an uncertain product opportunity. Use engineering intent to frame what the team needs to learn. Bring AI into the first investigation to clarify the problem, develop use cases, draft technical documentation, and propose requirements and architecture options. Work that previously took substantial time to assemble can now inform the first iterations, while the team is still comparing alternatives.
+An engineering investigation begins with an uncertain product opportunity. Engineering intent frames what the team needs to learn. Bring AI into the first investigation to clarify the problem, develop use cases, draft technical documentation, and propose requirements and architecture options. Work that previously took substantial time to assemble can now inform the first iterations, while the team is still comparing alternatives.
 
 Use AI to turn selected use cases and assumptions into executable models and checks. Run the model early. When an experiment exposes a missing scenario, an unrealistic assumption, or a conflict in the proposed behavior, review the finding and revise the relevant use cases, requirements, architecture, or documentation. The next run starts from what the team learned.
 

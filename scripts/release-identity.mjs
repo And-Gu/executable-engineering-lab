@@ -48,8 +48,13 @@ export async function verifyHosted(target, expected, record, fetcher = fetch) {
   }
 
   record.before = assertManifest(await (await get('build-information.json')).json(), expected);
+  const slugs = record.before.chapter_slugs;
+  if (!Array.isArray(slugs) || !slugs.length || slugs.some(slug => typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) || new Set(slugs).size !== slugs.length) {
+    throw new Error('Build manifest lacks a valid list of published chapter slugs.');
+  }
+  const chapters = slugs.map(slug => 'learn/v3/' + slug + '/');
   const companion = 'bonus/building-the-machine-that-builds-the-machine/';
-  const routes = new Set(['', 'learn/', 'lab/', 'reference/', companion, ...redirects.values()]);
+  const routes = new Set(['', 'learn/', 'lab/', 'reference/', companion, ...chapters, ...redirects.values()]);
   const idsByRoute = new Map(), targets = [];
   for (const route of routes) {
     if (retired.includes(route) || redirects.has(route)) throw new Error(`Current navigation links to a retired page: ${route}`);
@@ -57,7 +62,11 @@ export async function verifyHosted(target, expected, record, fetcher = fetch) {
     if (!/<html[\s>]/i.test(html) || !/<title>[^<]+<\/title>/i.test(html) || !html.includes(base.pathname)) throw new Error(`${route || '/'} did not return the expected site HTML/base path.`);
     idsByRoute.set(route, new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1])));
     const outgoing = links(html, new URL(route, base), base);
-    if (route === 'learn/' && !outgoing.some(link => link.route.startsWith('learn/v3/'))) throw new Error('Learn does not link to an article chapter');
+    if (route === 'learn/') {
+      const listed = new Set(outgoing.map(link => link.route).filter(path => path.startsWith('learn/v3/')));
+      for (const chapter of chapters) if (!listed.has(chapter)) throw new Error(`Missing published chapter on Learn: ${chapter}`);
+      for (const chapter of listed) if (!chapters.includes(chapter)) throw new Error(`Unexpected chapter on Learn: ${chapter}`);
+    }
     for (const link of outgoing) {
       routes.add(link.route);
       if (link.fragment) targets.push(link);

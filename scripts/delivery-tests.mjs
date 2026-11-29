@@ -9,6 +9,7 @@ import { root } from './delivery-environment.mjs';
 import { localIdentity, verifyHosted } from './release-identity.mjs';
 import { recordPath, startDelivery, assignTask, claimTask, finishTask, readDelivery, beginPhase, endPhase, checkBuildOwner } from './delivery-record.mjs';
 import { impact } from './ci-impact.mjs';
+import { sourceLink } from './article-source-link.mjs';
 
 function fixture(run) {
   const dir = mkdtempSync(path.join(tmpdir(), 'engineering-delivery-'));
@@ -50,11 +51,38 @@ test('phase failures keep command exit codes; unknown and overlapping times rema
   assert.equal(record.milestones.requested, null); assert.equal(record.phases.at(-1).status, 'failed');
   assert.deepEqual(record.phases.slice(0, 2).map(p => p.duration_ms), [3000, 3000]);
 }));
+test('source links identify an exact, unchanged path across working-tree edits and commits', () => fixture((dir, revision) => {
+  const file = path.join(dir, 'input');
+  const local = process.env.ARTICLE_SOURCE_BASE_URL;
+  try {
+    delete process.env.ARTICLE_SOURCE_BASE_URL;
+    const published = sourceLink('input', dir);
+    assert.ok(published.endsWith('/' + revision + '/input'));
+    mkdirSync(path.join(dir, 'dist'));
+    assert.equal(sourceLink('input', path.join(dir, 'dist')), published);
+    writeFileSync(file, 'revised');
+    assert.equal(sourceLink('input', dir), undefined);
+    mkdirSync(path.join(dir, 'moved'));
+    writeFileSync(path.join(dir, 'moved/input'), 'source');
+    assert.equal(sourceLink('moved/input', dir), undefined);
+    execFileSync('git', ['add', 'input'], { cwd: dir });
+    execFileSync('git', ['commit', '-qm', 'revise input'], { cwd: dir });
+    const current = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
+    assert.ok(sourceLink('input', dir).endsWith('/' + current + '/input'));
+    process.env.ARTICLE_SOURCE_BASE_URL = 'http://localhost:4415/kallor/';
+    assert.equal(sourceLink('moved/input', dir), 'http://localhost:4415/kallor/moved/input');
+  } finally {
+    if (local === undefined) delete process.env.ARTICLE_SOURCE_BASE_URL;
+    else process.env.ARTICLE_SOURCE_BASE_URL = local;
+  }
+}));
 test('hosted guard checks revisions, current links, anchors, retired pages and redirects', async () => {
   const expected = 'a'.repeat(40), target = 'https://example.test/executable-engineering-lab/';
   const base = new URL(target).pathname, first = 'learn/v3/01-the-new-engineering-paradigm/';
   const last = 'learn/v3/14-from-engineering-intent-to-continuous-integration/';
-  for (const mode of ['pass', 'wrong-first', 'wrong-last', 'missing-route', 'broken-anchor', 'retired-page', 'bad-redirect']) {
+  const middle = 'learn/v3/06-engineering-data-from-measurements-to-decisions/';
+  const published = [first, middle, last];
+  for (const mode of ['pass', 'wrong-first', 'wrong-last', 'missing-route', 'missing-card', 'missing-chapter', 'broken-anchor', 'retired-page', 'bad-redirect']) {
     let manifests = 0;
     const record = { requests: [] };
     const fake = async url => {
@@ -62,23 +90,25 @@ test('hosted guard checks revisions, current links, anchors, retired pages and r
       if (route === 'build-information.json') {
         manifests++;
         const wrong = mode === 'wrong-first' || (mode === 'wrong-last' && manifests === 2);
-        return Response.json({ schema_version: 1, source_commit: wrong ? 'b'.repeat(40) : expected, built_at: '2026-11-16T08:00:00Z' });
+        return Response.json({ schema_version: 1, source_commit: wrong ? 'b'.repeat(40) : expected, built_at: '2026-11-16T08:00:00Z', chapter_slugs: published.map(chapter => chapter.split('/')[2]) });
       }
       if (route === 'learn/v2/01-new-engineering-paradigm/' || /learn\/v3\/(14-managing|15-choosing)/.test(route)) {
         const destination = mode === 'bad-redirect' ? '' : route.startsWith('learn/v2/') ? first : last;
         return new Response('<meta http-equiv="refresh" content="0;url=' + base + destination + '">');
       }
       const old = /^learn\/(?:\d|v2\/05)/.test(route);
-      const missing = old ? mode !== 'retired-page' : mode === 'missing-route';
+      const missing = old ? mode !== 'retired-page' : mode === 'missing-route' || (mode === 'missing-chapter' && route === middle);
+      const cards = route === 'learn/' ? published.filter(chapter => mode !== 'missing-card' || chapter !== middle).map(chapter => '<a href="' + base + chapter + '">Read</a>').join('') : '';
       const id = mode === 'broken-anchor' ? '' : ' id="example"';
-      return new Response('<html><title>Article</title><h1' + id + '>Article</h1><a href="' + base + 'learn/">Learn</a><a href="' + base + first + '#example">Read</a></html>', { status: missing ? 404 : 200 });
+      return new Response('<html><title>Article</title><h1' + id + '>Article</h1>' + cards + '<a href="' + base + 'learn/">Learn</a><a href="' + base + first + '#example">Read</a></html>', { status: missing ? 404 : 200 });
     };
     if (mode === 'pass') {
       await verifyHosted(target, expected, record, fake);
       assert.equal(manifests, 2);
       assert.ok(record.requests.some(request => request.status === 404));
+      for (const chapter of published) assert.ok(record.requests.some(request => new URL(request.url).pathname === base + chapter));
     } else {
-      await assert.rejects(() => verifyHosted(target, expected, record, fake), /revision|HTTP|Missing fragment|Incorrect redirect/);
+      await assert.rejects(() => verifyHosted(target, expected, record, fake), /revision|HTTP|Missing fragment|Incorrect redirect|Missing published chapter on Learn/);
     }
     if (mode === 'wrong-first') assert.equal(record.requests.length, 1);
   }

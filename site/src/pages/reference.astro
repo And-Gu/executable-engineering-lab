@@ -1,18 +1,17 @@
 ---
 import Layout from '../layouts/ResourceLayout.astro';
-import { sourceLink } from '../../../scripts/article-source-link.mjs';
+import SourceLink from '../components/SourceLink.astro';
 const base = import.meta.env.BASE_URL;
-const source = (name: string) => sourceLink('models/intersection/case-study/' + name);
 ---
 <Layout title="Engineering sources and traceability" section="Reference" heading="Follow the engineering sources"
   description="Trace a result to the inputs, definitions, and configuration that give it meaning.">
   <section id="intersection-sources">
     <h2>The intersection case</h2>
-    <p>The <a href={source('model-inputs-v1.json')}>model inputs</a> define the arrivals and service rules.
-      Compare the <a href={source('trace-v1.csv')}>first-cycle rows</a> and the
-      <a href={source('two-cycle-run.json')}>two-cycle record</a> with the
+    <p>The <SourceLink filename="models/intersection/case-study/model-inputs-v1.json">model inputs</SourceLink> define the arrivals and service rules.
+      Compare the <SourceLink filename="models/intersection/case-study/trace-v1.csv">first-cycle rows</SourceLink> and the
+      <SourceLink filename="models/intersection/case-study/two-cycle-run.json">two-cycle record</SourceLink> with the
       <a href={base + 'learn/v3/06-engineering-data-from-measurements-to-decisions/#two-cycle-experiment'}>queue experiment</a>.</p>
-    <p>For the integration example, inspect the <a href={source('DECISION-CHAIN.md')}>controller and adapter comparison</a>.
+    <p>For the integration example, inspect the <SourceLink filename="models/intersection/case-study/DECISION-CHAIN.md">controller and adapter comparison</SourceLink>.
       It identifies the two interface revisions, explains what each means by acknowledgment, and records the physical observation still needed.</p>
   </section>
 </Layout>

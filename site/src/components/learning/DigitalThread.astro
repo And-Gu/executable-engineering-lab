@@ -1,13 +1,13 @@
 ---
 import record from '../../../../models/intersection/case-study/two-cycle-run.json';
 
-const snapshot = 'https://github.com/And-Gu/executable-engineering-lab/blob/973ff66ebb06daafbd2ddaf35682e0e8da2bffd7/';
+import SourceLink from '../SourceLink.astro';
 const base = import.meta.env.BASE_URL;
 const sources = {
-  result: snapshot + 'project/v3/case-study/two-cycle-run.json',
-  inputs: snapshot + record.sources.inputs.path,
-  model: snapshot + record.sources.calculation.path,
-  tests: snapshot + 'models/intersection/queue.test.ts',
+  result: 'models/intersection/case-study/two-cycle-run.json',
+  inputs: record.sources.inputs.path,
+  model: record.sources.calculation.path,
+  tests: 'models/intersection/queue.test.ts',
   brief: base + 'learn/v3/07-spec-driven-development-without-waterfall/',
   harness: base + 'learn/v3/08-directing-ai-engineering-agents/',
 };
@@ -16,13 +16,13 @@ const forward = [
   { title: 'Rule and rationale', text: 'A cycle ends an observation window. Waiting vehicles still belong to the next slot.', link: sources.brief, label: 'Reviewed teaching brief' },
   { title: 'Plan the first increment', text: 'Engineer and agent agree to preserve the first cycle and test the boundary before extending the assignment.' },
   { title: 'Implement within the harness', text: 'Project instructions and permissions govern what the agent can read, change and run.', link: sources.harness, label: 'Working agreement' },
-  { title: 'Run the affected checks', text: 'Compare the first eight slots with the saved trace, then check the queues and departures in slot 9.', link: sources.tests, label: 'Regression checks' },
-  { title: 'Read the saved result', text: `In B, slot 9 starts with ${scenario.before_next_arrivals.NS} north–south vehicles still waiting. The saved row records a departure from that queue on green.`, link: sources.result, label: 'Recorded two-cycle calculation' },
+  { title: 'Run the affected checks', text: 'Compare the first eight slots with the saved trace, then check the queues and departures in slot 9.', source: sources.tests, label: 'Regression checks' },
+  { title: 'Read the saved result', text: `In B, slot 9 starts with ${scenario.before_next_arrivals.NS} north–south vehicles still waiting. The saved row records a departure from that queue on green.`, source: sources.result, label: 'Recorded two-cycle calculation' },
 ];
 const backward = [
-  { title: 'Observed departure', text: `Scenario B records ${scenario.first_slot_of_second_cycle.departures.NS} north–south departure in slot 9. Start with the observation the engineer is reviewing.`, link: sources.result, label: 'Recorded boundary row' },
-  { title: 'Run and inputs', text: 'The run identifies the model, input and runner by revision or checksum. In B, both new arrivals in slot 9 are east–west.', link: sources.inputs, label: 'T1 arrival pattern B' },
-  { title: 'Model function and check', text: 'The calculation keeps both queues while the phases repeat. Its first eight slots can be checked against an independent trace.', link: sources.model, label: 'Calculation used by the run' },
+  { title: 'Observed departure', text: `Scenario B records ${scenario.first_slot_of_second_cycle.departures.NS} north–south departure in slot 9. Start with the observation the engineer is reviewing.`, source: sources.result, label: 'Recorded boundary row' },
+  { title: 'Run and inputs', text: 'The run identifies the model, input and runner by revision or checksum. In B, both new arrivals in slot 9 are east–west.', source: sources.inputs, label: 'T1 arrival pattern B' },
+  { title: 'Model function and check', text: 'The calculation keeps both queues while the phases repeat. Its first eight slots can be checked against an independent trace.', source: sources.model, label: 'Calculation used by the run' },
   { title: 'Planned boundary', text: 'The first increment asks whether the queue at the end of slot 8 is present before the next arrivals. Recover the condition the engineer chose to test.' },
   { title: 'Engineering rationale', text: 'The vehicles are still waiting when the signal cycle restarts. That physical interpretation explains the reviewed carry-over rule.', link: sources.brief, label: 'Rule in the teaching brief' },
 ];
@@ -39,7 +39,7 @@ const backward = [
       <div class="path" id={'trace-' + path.id}>
         <h4>{path.title}</h4>
         <ol role="list">{path.steps.map(step => <li>
-          <strong>{step.title}</strong><span>{step.text} {step.link && <a href={step.link}>{step.label}</a>}</span>
+          <strong>{step.title}</strong><span>{step.text} {step.source && <SourceLink filename={step.source}>{step.label}</SourceLink>}{step.link && <a href={step.link}>{step.label}</a>}</span>
         </li>)}</ol>
       </div>)}
   </fieldset>

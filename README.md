@@ -30,7 +30,7 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open the URL printed by Astro with `/executable-engineering-lab/` appended. Use the local interactive site for review. Confirm the changed page, share its URL, source revision and working-tree status, and keep the preview available.
+Open the URL printed by Astro with `/executable-engineering-lab/` appended. Source links point to unchanged files at their exact Git revision. If a source exists only in the working copy, the chapter can identify its local path. To make drafts clickable, serve the repository's sources locally and set `ARTICLE_SOURCE_BASE_URL` to that server's base URL for the preview. Use the local interactive site for review. Confirm the changed page, share its URL, source revision and working-tree status, and keep the preview available.
 
 ## Verify a change
 
