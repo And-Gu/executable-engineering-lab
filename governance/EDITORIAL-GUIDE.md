@@ -28,6 +28,8 @@ Use *Document as Code* as a reference for pacing and continuity. In [From a docu
 
 Write with the warmth and precision of an experienced colleague. Take seriously the reasons people work as they do. Teams ask for complete specifications because rework can be costly. A reader who shares that concern has a reason to consider which requirements can be settled early and which depend on what the teams discover together.
 
+State what you know about the work. A claim can be both direct and quite narrow. If two designs each need their own hardware for a first test, a budget for one prototype forces the team to choose before it can compare test results. From there, explain what a model would have to capture for engineers to make that comparison earlier. Put uncertainty where it belongs, such as how well the model represents a particular load. Openings like “you may have wondered” spend the reader’s attention guessing how they feel when you already have an engineering decision worth discussing.
+
 When a sentence sounds strained, try saying what you mean to a colleague. If one team revised a requirement and another is still using the earlier version, say so. Readers can then follow the implications for the whole development effort. A striking description that they have to translate back into ordinary English makes that harder.
 
 Use “you” where the reader really has a choice to make or a result to inspect. Give an explanation the space it needs. If a decision in one discipline affects several others, help the reader understand what each team knew and how the decision reached them. Read two paragraphs aloud together. Where they sound like a series of separate points, restore the connection you would naturally explain in conversation.
