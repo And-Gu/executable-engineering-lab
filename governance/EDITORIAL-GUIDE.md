@@ -2,7 +2,7 @@
 
 ## Who we are writing for
 
-Write in clear American English for someone who leads product development across team boundaries. They may be a chief engineer, a technical lead, or a manager. What they share is responsibility for a product whose design decisions span several disciplines. Assume they know what it costs to change an agreed design. Give them enough context to follow a method from outside their own specialty.
+Write for technical leaders, managers, and senior engineers. They know the demands of complex engineering work from different vantage points. A manager may be weighing the cost of changing a familiar practice. An engineer may know exactly where that practice causes delays and want to understand what the team could do differently. Write in clear American English and give each reader enough context to follow the argument when it moves beyond their own experience.
 
 The article teaches the principles behind changing how products are developed. Explain the idea in terms an experienced reader can follow, show how it works across disciplines, and bring out a possibility the reader can now understand and evaluate. A senior engineer should be able to inspect the assumptions, and a manager weighing an investment should be able to see what capability it would buy. Where a derivation would interrupt the argument, link to the source that lets an interested reader go further. The [site direction](SITE-DIRECTION.md) sets out the article's purpose and engineering concepts.
 
@@ -38,7 +38,7 @@ Name the source of a conclusion, such as an arrival record, a simulation result 
 
 ## Help the reader judge a claim
 
-A reader responsible for several teams needs to know how far a claim travels. Distinguish what a team observed, what you infer from it, and what another organization could try. If an approach might shorten development time, explain which wait it could remove and which dependencies would still set the pace. Use a measured result only where the source supports it. A possibility can be worth exploring while its value is still an open question.
+Help readers judge whether a claim holds in their own setting. Distinguish what a team observed, what you infer from it, and what another organization could try. If an approach might shorten development time, explain which wait it could remove and which dependencies would still set the pace. Use a measured result only where the source supports it. A possibility can be worth exploring while its value is still an open question.
 
 Choose technical depth by what the reader needs to understand the argument. Explain a term when two disciplines use it differently or when its meaning changes the decision. Name sections so readers can find a subject, an argument, or a decision they want to return to.
 
