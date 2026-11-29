@@ -13,7 +13,7 @@ teaching_fixture: "T1 — fictional teaching case, not a qualified controller"
 
 # Setting Up the Intersection Workshop
 
-Imagine joining a city workshop about a busy four-way intersection. Drivers describe queues that build when cars arrive in bursts. Someone who walks there every day asks whether clearing those queues faster would make the street harder to cross. What would you want to learn before changing the signals?
+Imagine joining a city workshop about a busy four-way intersection. Drivers describe queues that build when cars arrive in bursts. Someone who walks there every day asks whether clearing those queues faster would make the street harder to cross. One suggestion is to give left-turning drivers from a side street a separate arrow. What would you want to learn before changing the signals?
 
 <figure class="intersection-overview">
 
@@ -52,7 +52,27 @@ A different signal sequence, new detectors, and adaptive control are all possibl
 >
 > For drivers, one intended outcome is shorter queues. Their **question** is how many cars are still waiting after a burst has had a chance to clear. A future **requirement** could call for fewer vehicles left waiting than under an agreed reference sequence, given the same arrivals and counting period.
 
-The workshop gives the team a shared starting point. Which queues persist, what do people encounter while crossing, and what can operators manage during a change? Engineers can observe when traffic arrives and explore candidate signal sequences with the people affected. That work helps the team and the city agree on the approach, counting period, and reference conditions for a queue requirement. Observing crossing movements and asking what time and access people need can help the team specify a separate crossing requirement.
+Suppose the north–south road is the main street, with side streets to the east and west. Which approaches have the longest queues? Is the main street busier throughout the day? The workshop starts with reports from road users. The team needs observations to find out when each approach is busiest and where people wait the longest.
+
+Someone in the workshop estimates that 80 percent of vehicles arriving from the east side street in the morning turn left onto the main street. Would a separate left-turn arrow make that movement easier to manage? What would a right-turn arrow address? To compare those options, the team needs the number of vehicles making each turn, the lanes they use, and the paths they share with other vehicles and with people crossing. A separate turn phase may also change waits elsewhere. [FHWA on turn conflicts and signal timing](https://rosap.ntl.bts.gov/view/dot/66821).
+
+## Decide what to observe
+
+Count arrivals by approach and by left turn, through movement, and right turn during comparable windows in the morning, at midday, and in the afternoon. Record queues and waits too. A busy arrival period may differ from the period with the longest waits.
+
+- **Queue length.** Count the vehicles waiting on each approach at a consistent point in the cycle, such as the end of green. Note how far queues extend during the cycle if that affects nearby streets or driveways.
+- **Vehicle waiting time.** Measure from when a vehicle joins the back of the queue to when it crosses the stop line. Record how often drivers are still waiting after their next green.
+- **Pedestrian waiting time.** Time the wait from reaching the curb to the first walk indication available to that person. How long people need to reach the far curb informs a separate crossing requirement.
+
+The city can discuss reasonable waits with the people using and operating the intersection. What share of drivers already in the queue should make it through on their next green? What share of people at the curb should get a walk indication within one complete cycle of the signals? Compare typical and long waits by approach or crossing and time of day. The results give the city a basis for setting separate criteria for drivers and people walking.
+
+### Choose measurement tools
+
+- **Observers with tally sheets and stopwatches.** A person can classify turns and time a sample of waits.
+- **Cameras.** Video can help the team replay and count turning movements and time waits where it can see the relevant parts of the queue or crossing.
+- **Vehicle sensors.** Pavement loops and roadside radar can record presence or passage in a defined area, depending on their type and setup. Matching a detected arrival to its eventual turn takes observations of that movement. [FHWA Traffic Monitoring Guide on data collection](https://www.fhwa.dot.gov/policyinformation/tmguide/tmg_2022/traffic-data-collection.cfm).
+
+Repeat the survey on comparable days to see which patterns recur. To measure a change, use the same definitions, observation points, and comparable time windows before and after. Record which signal plan was active and conditions such as a nearby road closure. Check a sample of the camera or sensor counts against a manual count.
 
 ## A system view in SysML
 
@@ -75,13 +95,33 @@ part def Crossings;
 
 The team can use the structure to discuss where the controller sends commands and what indications people see. Crossing indications, turning priority, and physical connections still need definition.
 
+### Outline a control concept
+
+A first controller concept could follow a fixed timing plan using a clock. The timing plan could vary by time of day. The team could also investigate using requests from vehicle detectors and pedestrian push buttons. The team would define which movements may proceed together and how to leave time for people and vehicles to clear before conflicting movements begin.
+
+The controller would send commands to vehicle signals and pedestrian displays, including turn arrows where the selected design calls for them. The team could record the commands and separately observe the indications that road users actually see. [Chapter 10 on what a signal can confirm](10-from-models-to-an-integrated-product.md#one-word-two-different-interfaces).
+
 ## Describe traffic flow
 
-Traffic-flow information answers a different question: how many vehicles arrive at each approach, and when? The same total can arrive steadily or in a burst. Before combining a count with the system description, someone must identify which modeled approach it describes and the interval it covers.
+A survey can report how many vehicles arrived at each approach in a time window and the movements they eventually made. The counts below are invented to show what those records could look like.
 
-For example, an invented count might record three arrivals on the north arm from 8:00 to 8:05. To use it with the two-group model, the team would relate that arm to the north–south group and combine it with the corresponding south-arm count. If the interval spans a phase change, the total alone cannot show whether the vehicles arrived before or after green ended. The team would need timestamps or counts grouped by phase. The current model cannot recover a north-arm count from its combined group. Its abstract slots are not those five minutes.
+| Approach and 15-minute window | Arrivals by movement |
+| --- | --- |
+| East side street, 7:45 to 8:00 a.m. | 40 left, 6 through, 4 right |
+| North main street, 7:45 to 8:00 a.m. | 10 left, 100 through, 10 right |
+| East side street, 11:45 a.m. to noon | 12 left, 12 through, 6 right |
+| North main street, 11:45 a.m. to noon | 8 left, 44 through, 8 right |
+| West side street, 4:45 to 5:00 p.m. | 10 left, 22 through, 18 right |
 
-For the first illustrative comparison, the team groups traffic north–south (NS) and east–west (EW), starts both queues empty and uses eight abstract slots, not seconds. Its fixed phase sequence, arrival counts and service rules are maintained in the [T1 inputs](../../case-study/model-inputs-v1.json). The table is generated from those inputs: both invented scenarios contain two NS and two EW arrivals, placed at different times.
+In the morning example, 40 of the 50 vehicles on the east approach turn left. That is 80 percent for that approach and interval. At midday the same approach has 12 left turns out of 30 arrivals, or 40 percent. The north approach has more arrivals in both windows, with most going straight.
+
+Four approaches with three movement counts every 15 minutes give 48 counts in one hour. Observe for an hour in each of the three periods and the survey already has 144 counts in one day, before queue observations, wait times, and signal records.
+
+The team could build separate arrival profiles by approach, movement, and time of day. A turn count at the stop line can include vehicles that joined a queue in an earlier window. Record where and when vehicles were counted before using those counts as arrivals.
+
+With timestamps, the team can place arrivals relative to signal phases. With interval totals, it can try plausible patterns. One could spread the 40 morning left-turn arrivals across the quarter hour. Another could put a burst just after that approach's green ends. Both can use the same reference timing plan. Comparing a turn arrow would require a model with separate turning movements and their competing paths. To estimate waits in seconds, the team would also need actual phase durations and assumptions about how quickly queues discharge.
+
+The first prototype takes one smaller question. Can arrival timing change how many vehicles remain waiting when the total arrivals and phase sequence are held fixed? It combines approaches into north–south (NS) and east–west (EW), starts both queues empty, and uses eight abstract slots without assigning them durations in seconds. The table below comes from the [T1 inputs](../../case-study/model-inputs-v1.json). Each of its two invented patterns contains two NS and two EW arrivals, placed at different times.
 
 <!-- interactive: arrival-patterns -->
 
@@ -123,6 +163,19 @@ The team can review each Mermaid definition alongside its rendered diagram. When
 System design reviews have long given engineering teams a way to agree on a system-wide **baseline**, an approved set of definitions for a particular stage. In a milestone-based workflow, the systems team might maintain a SysML model of the whole intersection in a dedicated modeling tool. Flowcharts and sequence diagrams might be kept in separate drawing files or shared as exports. The team brings these descriptions together for the review. [NASA’s guidance on configuration baselines](https://www.nasa.gov/reference/6-5-configuration-management/).
 
 Suppose the systems team circulates these views at a monthly design review. The controls team reviews a software increment each sprint. A developer may have the current arrival counts and code for a revised queue rule. The exported flowchart from the last review may still show the earlier rule. A separately shared sequence diagram may omit its source model revision. An engineer or AI agent has to find the applicable sources and match their versions before assessing what the code change affects.
+
+### Follow the turn question across the records
+
+In a conventional handoff, the question about a left-turn arrow could pass through several files by the time it reached a design review.
+
+| Working record | What the team could capture |
+| --- | --- |
+| Word workshop notes | The city's intent, whose waits matter, the 80 percent assumption, and why the team is considering separate turn indications. |
+| Excel requirements sheet | Draft criteria for driver and pedestrian waits, with the conditions and source observations for each. A separate survey sheet could hold the movement counts and their windows. |
+| SysML model | Which controller commands which signals, which crossings are affected, and where the team needs an interface definition. |
+| MATLAB simulation | Estimates of queues and wait times for a stated arrival profile and timing plan, with the inputs and assumptions recorded for the comparison. [MathWorks example of modeling traffic queues](https://www.mathworks.com/help/simevents/ug/generate-random-numbers-in-simevents.html). |
+
+If a new survey changes the east approach's morning turn share, the reviewer needs to know which count the proposal used, which draft requirement it informed, and which inputs went into the simulation. Each file can preserve part of that account. Linking the versions lets the team follow the decision across them.
 
 SysML gives teams a shared language for describing a system. Tools and team workflows determine where the model lives, who can read it, and how its revisions reach other teams.
 
