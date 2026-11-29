@@ -1,6 +1,10 @@
 # Editorial guide
 
-Write in clear American English for a colleague who knows engineering and may be new to this particular method. Picture someone interested enough to try an idea and experienced enough to ask what the result would tell them. A technical leader may also want to know what the team would need to do differently. The [site direction](SITE-DIRECTION.md) sets out the article's subject and engineering concepts.
+## Who we are writing for
+
+Write in clear American English for someone who leads product development across team boundaries. They may be a chief engineer, a technical lead, or a manager. What they share is responsibility for a product whose design decisions span several disciplines. Assume they know what it costs to change an agreed design. Give them enough context to follow a method from outside their own specialty.
+
+Keep a question this reader can use in view. What could their teams investigate or decide together that is difficult today? Show the engineering reason as the argument develops. A senior engineer should be able to inspect the assumptions, and a manager weighing an investment should be able to see what capability it would buy. Where a derivation would interrupt the argument, link to the source that lets an interested reader go further. The [site direction](SITE-DIRECTION.md) sets out the article's purpose and engineering concepts.
 
 ## Give the reader a reason to keep reading
 
@@ -18,7 +22,9 @@ Let the reader meet something familiar at the start of a sentence or paragraph. 
 
 Use *Document as Code* as a reference for pacing and continuity. In [From a document to maintained information](https://github.com/And-Gu/document-as-code-lab/blob/3444d6f738fe1304efcca7e4e2261d5e87747103/docs/01-introduction.md#from-a-document-to-maintained-information), the need to keep publications consistent gives the reader a reason to consider a shared source. In [Structure Makes Information Actionable](https://github.com/And-Gu/document-as-code-lab/blob/3444d6f738fe1304efcca7e4e2261d5e87747103/docs/05-structured-content.md#L20-L46), the reader understands the need to find work awaiting review before the author introduces *metadata*. Carry that courtesy into an argument at any scale. When moving from fragmented information to an integrated development environment, for instance, let the difficulty of following a decision across disciplines give the next paragraph its subject.
 
-## Sound like someone who understands the work
+## Tone and point of view
+
+Write with the warmth and precision of an experienced colleague. Give the reader credit for knowing why a familiar practice took hold. Complete specifications protect teams from costly rework. That is a good reason to want them, and it makes the question of when a new product's requirements become knowable worth discussing. Acknowledging what the reader is responsible for gives the writer room to challenge how the organization works.
 
 Name the person when their perspective matters. The engineer can change an assumption. The operator can report what happened. The agent can propose a requirement, while the engineer reviews the source and the test that would establish whether it holds. Concrete verbs help readers follow both the work and the decisions people retain.
 
@@ -27,6 +33,12 @@ Use “you” when inviting a reader to inspect something they can actually see 
 Introduce specialized terms through a familiar task. Expand “large language model (LLM)” on first use when the technology matters. “AI agents” works well as an introduction to delegated work. Readers can meet *agentic engineering* once the article has shown what the engineer delegates, what the agent can inspect, and who accepts the result.
 
 Name the source of a conclusion, such as an arrival record, a simulation result or a physical test. Where an action matters, name who can take it and how it affects the work. Reserve *evidence* and *lab* for situations where those words have a specific technical meaning or belong to a proper name. Prefer a comma or a new sentence for a change of thought in reading prose. Keep the punctuation that technical notation requires.
+
+## Help the reader judge a claim
+
+A reader responsible for several teams needs to know how far a claim travels. Distinguish what a team observed, what you infer from it, and what another organization could try. If an approach might shorten development time, explain which wait it could remove and which dependencies would still set the pace. Use a measured result only where the source supports it. A possibility can be worth exploring while its value is still an open question.
+
+Choose technical depth by what the reader needs to understand the argument. Explain a term when two disciplines use it differently or when its meaning changes the decision. A heading should help readers find the question they came for. By the end of that section they should have an answer, or understand what the team would need to learn next.
 
 ## Give the reader somewhere useful to go
 
