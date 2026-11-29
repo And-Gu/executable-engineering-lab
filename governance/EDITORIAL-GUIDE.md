@@ -6,6 +6,10 @@ Write in clear American English for a colleague who knows engineering and may be
 
 Read the title and the opening paragraph together. The title gives the reader an idea to hold on to. The first few lines bring it within reach. What might an engineer now be able to try? What becomes visible when two disciplines can work from the same information? Give every chapter a reason to keep reading that belongs to its own subject.
 
+Start where someone doing the work already cares. An engineer may recognize a problem they have lived with for years. Two teams may have sound reasons to expect different things from the same interface. An idea they used to set aside may finally be cheap enough to try. Choose the tension or possibility that reveals the subject. Show who has something at stake and what becomes possible if the team can resolve it.
+
+Consider the objection “We’ve never been able to use the model to write the code.” Give the speaker credit. A model can pass a design review while leaving the developer to decide what should happen when a reply goes missing. That gap gives the reader a reason to explore what the teams could decide together and what a developer could take from the model into a test. An opportunity this specific can carry the opening. Across the article, other subjects will earn the reader’s interest in their own ways.
+
 The opening of [*Document as Code*](https://github.com/And-Gu/document-as-code-lab/blob/3444d6f738fe1304efcca7e4e2261d5e87747103/docs/01-introduction.md#document-as-code-information-we-can-work-with) starts with one changed instruction and three places to update it. By the time the author raises the possibility of sharing one source, the reader already knows who would care and why. An engineering idea can earn that same curiosity through an observation, an unexpected result, or a connection the reader has yet to make. Choose the form that fits. A chapter introducing several ideas can open with the change that brings them together.
 
 Across the article, make room both for ideas engineers can try with models, data, or AI and for what changes in their work when information and tools connect. Give the reader enough of the mechanism to see why the possibility is real.
@@ -58,7 +62,7 @@ Use [reading design](READING-DESIGN.md) when deciding how a card, link, or inter
 
 ## Read the passage back
 
-- Read the title and first paragraph, then stop. What has caught your interest, and what do you now want to find out? If the opening would fit half the chapters, bring the possibility or tension particular to this one into view.
+- Read the title and first paragraph, then stop. Could a colleague name a familiar problem, a meaningful disagreement, or a possibility worth trying? What would it cost to leave things as they are? What do you want to find out? If the opening would fit half the chapters, bring the stakes particular to this one into view.
 - Read the last two sentences of one section with the first two of the next. Which fact, question, or consequence crosses the break? If the answer lives only in the author's notes, put that connection on the page.
 - Check a technical claim against its source. Does the sentence distinguish what ran, what someone observed, and what the team only proposes? Keep a qualification where it affects the interpretation.
 - Read the passage once without its example. Can you still follow the idea? Restore the details that make the idea tangible and trim the details that just make the case longer.
